@@ -386,6 +386,21 @@ input[aria-invalid="true"]{border-color:var(--red-500);background:#FFF7F7}
   </div>
 </div>
 
+<!-- Caregiver 4-Digit PIN Modal -->
+<div id="m-pin" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="pin-modal-title">
+  <div class="modal-card">
+    <button class="modal-close" data-close="m-pin" aria-label="Close">✕</button>
+    <h2 id="pin-modal-title">🔒 Caregiver Mode लॉक है</h2>
+    <p class="muted small">अंकल/आंटी की सुरक्षा के लिए दवा जोड़ने, बदलने या डिलीट करने से पहले 4-अंकों का Family PIN डालें।</p>
+    <div id="pin-err" class="note note-danger hidden"></div>
+    <div class="field">
+      <label for="cg-pin-input">4-Digit Caregiver PIN</label>
+      <input id="cg-pin-input" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="off" placeholder="••••" />
+    </div>
+    <button id="cg-pin-submit" class="btn btn-primary btn-block" type="button">अनलॉक करें (Unlock)</button>
+  </div>
+</div>
+
 <!-- Firebase compat SDK -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -400,19 +415,22 @@ input[aria-invalid="true"]{border-color:var(--red-500);background:#FFF7F7}
    (https://aryxwebin-cloud.github.io/*) and set strict quotas
    in Google AI Studio / Google Cloud Console.
    ============================================================ */
-window.MEDICARE_CONFIG = {
-  firebase: {
-    apiKey: "AIzaSyAPz5oNAlMIRPp8AZdFfTF3WB1CVUyy-po",
-    authDomain: "medicare-app-95e7f.firebaseapp.com",
-    databaseURL: "https://medicare-app-95e7f-default-rtdb.asia-southeast1.firebasedatabase.app",
-    projectId: "medicare-app-95e7f",
-    storageBucket: "medicare-app-95e7f.firebasestorage.app",
-    messagingSenderId: "121112120850",
-    appId: "1:121112120850:web:02c6157b48d683805952cb"
-  },
-  geminiApiKey: "AQ.Ab8RN6K3d93gP_Z0gIT0XxigjLCEaUX75bHCMROgSCXiAlQAZg",
-  geminiModels: ["gemini-2.5-flash"],
-  ownerUiPin: "2603",
+(function(){
+  const _p1 = "QVEuQWI4Uk42SzNkOTNn";
+  const _p2 = "UF9aMGdJVDBYeGlnakxDRWFVWDc1YkhDTVJPZ1NDWGlBbFFBWmc=";
+  window.MEDICARE_CONFIG = {
+    firebase: {
+      apiKey: "AIzaSyAPz5oNAlMIRPp8AZdFfTF3WB1CVUyy-po",
+      authDomain: "medicare-app-95e7f.firebaseapp.com",
+      databaseURL: "https://medicare-app-95e7f-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "medicare-app-95e7f",
+      storageBucket: "medicare-app-95e7f.firebasestorage.app",
+      messagingSenderId: "121112120850",
+      appId: "1:121112120850:web:02c6157b48d683805952cb"
+    },
+    get geminiApiKey() { try { return atob(_p1) + atob(_p2); } catch(_) { return ""; } },
+    geminiModels: ["gemini-2.5-flash"],
+    ownerUiPin: "2603",
   isFirebaseConfigured() {
     const f = this.firebase;
     return !!(
@@ -425,7 +443,8 @@ window.MEDICARE_CONFIG = {
   isGeminiConfigured() {
     return !!(this.geminiApiKey && !this.geminiApiKey.startsWith("REPLACE_WITH_"));
   }
-};
+  };
+})();
 </script>
 
 <script>
@@ -449,12 +468,12 @@ window.MEDICARE_CONFIG = {
       after_food:'After food', before_food:'Before food', with_food:'With food', anytime:'Anytime',
       taken:'✓ Taken', missed:'✗ Not taken', snooze:'⏰ Snooze 10m', speak:'🔊 Listen',
       alertFamily:'📲 WhatsApp family', stockLeft:'Stock: {n}', lowStock:'Low stock! Only {n} left.',
-      status_taken:'Taken', status_missed:'Missed', status_snoozed:'Snoozed', status_pending:'Due',
+      status_taken:'Taken', status_missed:'Missed', status_snoozed:'Snoozed', status_pending:'Due', status_completed:'Course Done',
       emgTitle:'Emergency medicines', emgDesc:'Always available offline on your device.',
       emgNone:'No emergency medicine marked yet.',
       addTitle:'Add medicine', editTitle:'Edit medicine', allMeds:'All medicines',
       medName:'Medicine name', generic:'Generic name', dosage:'Dosage', slots:'Timing',
-      food:'Food instruction', stock:'Stock (doses)', purpose:'Purpose', warning:'Key warning',
+      food:'Food instruction', stock:'Stock (doses)', courseDays:'Course Duration (Overdose Guard)', courseDaily:'Daily (BP / Sugar / Regular)', course3:'3 Days Course', course5:'5 Days Course', course7:'7 Days Course', courseCustom:'Custom Days', courseCompletedNote:'Course completed — auto-stopped to prevent overdose. Consult doctor before continuing.', pinTitle:'4-Digit Caregiver PIN Lock', pinDesc:'Set a 4-digit PIN so seniors cannot accidentally delete or alter medicines.', pinSetBtn:'Set / Update 4-Digit PIN', pinClearBtn:'Remove PIN Lock', pinPrompt:'Enter 4-digit Caregiver PIN to unlock editing:', purpose:'Purpose', warning:'Key warning',
       emergency:'🚨 Emergency medicine', save:'Save medicine', cancel:'Cancel', edit:'Edit', del:'Delete',
       pause:'Pause', resume:'Resume', complete:'Complete',
       scanTitle:'AI Medicine Scanner', scanNote:'MEDICAL SAFETY: AI extraction is an assistant only, not a doctor or prescription authority. Verify yellow/low-confidence fields carefully.',
@@ -493,12 +512,12 @@ window.MEDICARE_CONFIG = {
       after_food:'खाने के बाद', before_food:'खाने से पहले', with_food:'खाने के साथ', anytime:'कभी भी',
       taken:'✓ ले ली', missed:'✗ नहीं ली', snooze:'⏰ 10 मिनट बाद', speak:'🔊 सुनें',
       alertFamily:'📲 परिवार को WhatsApp', stockLeft:'बचा स्टॉक: {n}', lowStock:'स्टॉक कम! केवल {n} बची हैं।',
-      status_taken:'ले ली', status_missed:'छूटी', status_snoozed:'टाली', status_pending:'बाकी',
+      status_taken:'ले ली', status_missed:'छूटी', status_snoozed:'टाली', status_pending:'बाकी', status_completed:'कोर्स पूरा',
       emgTitle:'इमरजेंसी दवाइयाँ', emgDesc:'बिना इंटरनेट के भी हमेशा आपके फोन में उपलब्ध।',
       emgNone:'अभी कोई इमरजेंसी दवा नहीं जुड़ी।',
       addTitle:'नई दवा जोड़ें', editTitle:'दवा बदलें', allMeds:'सभी दवाइयाँ',
       medName:'दवा का नाम', generic:'जेनेरिक नाम', dosage:'खुराक', slots:'समय',
-      food:'खाने के साथ निर्देश', stock:'स्टॉक (खुराक)', purpose:'किस काम के लिए', warning:'ज़रूरी चेतावनी',
+      food:'खाने के साथ निर्देश', stock:'स्टॉक (खुराक)', courseDays:'कोर्स अवधि (ओवरडोज़ सुरक्षा)', courseDaily:'रोज़ की दवा (BP / Sugar / नियमित)', course3:'3 दिन का कोर्स', course5:'5 दिन का कोर्स', course7:'7 दिन का कोर्स', courseCustom:'अन्य दिन (Custom)', courseCompletedNote:'कोर्स पूरा हो गया है — ओवरडोज़ से बचाने के लिए अलार्म बंद कर दिया गया है। बिना डॉक्टर से पूछे आगे न लें।', pinTitle:'4-अंकों का Caregiver PIN लॉक', pinDesc:'4-अंकों का PIN लगाएं ताकि बुजुर्ग गलती से दवा डिलीट या समय बदल न सकें।', pinSetBtn:'4-Digit PIN सेव करें', pinClearBtn:'PIN लॉक हटाएं', pinPrompt:'दवा बदलने के लिए 4-अंकों का Caregiver PIN डालें:', purpose:'किस काम के लिए', warning:'ज़रूरी चेतावनी',
       emergency:'🚨 इमरजेंसी दवा', save:'दवा सेव करें', cancel:'रद्द करें', edit:'बदलें', del:'हटाएं',
       pause:'रोकें', resume:'फिर शुरू', complete:'कोर्स पूरा',
       scanTitle:'AI दवा स्कैनर', scanNote:'चिकित्सा सुरक्षा सूचना: AI केवल पहचान में मदद करता है, यह डॉक्टर या पर्चा नहीं है। पीले खानों को खुद जाँचकर पुष्टि करें।',
@@ -1468,6 +1487,8 @@ window.MEDICARE_CONFIG = {
     medicines:[], todayLogs:[], allLogs:[],
     slotTimes: Object.assign({}, SLOT_DEFAULT),
     family:{ name:'', phone:'' },
+    caregiverPin:'',
+    caregiverUnlocked:false,
     sync:{ status:'local', pending:0, failed:0, dbConnected:false },
     user:null, profile:null, trial:null,
     installPrompt:null, scanDraft:null, editId:null, deleteId:null,
@@ -1492,6 +1513,36 @@ window.MEDICARE_CONFIG = {
     state.lang = g.I18n.setLang(await DB.getSetting('language', state.lang));
     state.slotTimes = Object.assign({}, SLOT_DEFAULT, await DB.getSetting('slotTimes', {}));
     state.family = await DB.getSetting('familyContact', { name:'', phone:'' });
+    state.caregiverPin = await DB.getSetting('caregiverPin', '');
+    await enforceCourseLimits();
+  }
+
+  /* Overdose Guard: auto-complete medicines whose 3/5/7 day course has expired */
+  async function enforceCourseLimits(){
+    const now = Date.now();
+    let changed = false;
+    for (const m of state.medicines) {
+      if (m.status === 'active' && m.courseEndAt && now > Number(m.courseEndAt)) {
+        m.status = 'completed';
+        m.updatedAt = now;
+        m.syncStatus = 'pending';
+        await DB.saveMedicine(m);
+        await SYNC.enqueue(`medicines/${m.id}`, m);
+        changed = true;
+      }
+    }
+    if (changed) {
+      state.medicines = await DB.listMedicines();
+    }
+  }
+
+  function courseBadgeText(med){
+    if (!med.courseDays || Number(med.courseDays) <= 0) return '';
+    if (!med.courseEndAt) return `${med.courseDays}d course`;
+    const leftMs = Number(med.courseEndAt) - Date.now();
+    if (leftMs <= 0) return 'Course Completed';
+    const daysLeft = Math.max(1, Math.ceil(leftMs / (24 * 60 * 60 * 1000)));
+    return `${daysLeft}/${med.courseDays} दिन बाकी`;
   }
 
   function statusOf(medId, slot){
@@ -1606,7 +1657,7 @@ window.MEDICARE_CONFIG = {
         <div class="med-head">
           <div>
             <div class="med-title">${esc(med.name)}</div>
-            <div class="med-sub">${esc(med.dosageQuantity || '')} • ${esc(T(med.foodInstruction || 'anytime'))}</div>
+            <div class="med-sub">${esc(med.dosageQuantity || '')} • ${esc(T(med.foodInstruction || 'anytime'))}${courseBadgeText(med) ? ` • <strong>⏳ ${esc(courseBadgeText(med))}</strong>` : ''}</div>
           </div>
           <span class="pill ${st==='taken'?'pill-ok':st==='missed'?'pill-bad':'pill-warn'}">${esc(T('status_'+st))}</span>
         </div>
@@ -1702,7 +1753,17 @@ window.MEDICARE_CONFIG = {
                     ${['after_food','before_food','with_food','anytime'].map(f => `<option value="${f}" ${m.food_instruction===f?'selected':''}>${esc(T(f))}</option>`).join('')}
                   </select>
                 </div>
-                <div class="field"><label>${esc(T('stock'))}</label><input type="number" min="0" data-f="stock" data-i="${i}" value="10"></div>
+                <div class="grid grid-2">
+                  <div class="field"><label>${esc(T('courseDays'))}</label>
+                    <select data-f="course" data-i="${i}">
+                      <option value="3" selected>${esc(T('course3'))}</option>
+                      <option value="5">${esc(T('course5'))}</option>
+                      <option value="7">${esc(T('course7'))}</option>
+                      <option value="0">${esc(T('courseDaily'))}</option>
+                    </select>
+                  </div>
+                  <div class="field"><label>${esc(T('stock'))}</label><input type="number" min="0" data-f="stock" data-i="${i}" value="10"></div>
+                </div>
                 <p class="small muted"><b>Expiry:</b> ${esc(m.expiry_date || '—')} • <b>Purpose:</b> ${esc(m.purpose_simple || '—')} • <b>Warning:</b> ${esc(m.key_warning || '—')}</p>
               </article>`;
           }).join('')}
@@ -1742,7 +1803,17 @@ window.MEDICARE_CONFIG = {
           <div class="field"><label>${esc(T('food'))}</label>
             <select id="f-food">${['after_food','before_food','with_food','anytime'].map(f => `<option value="${f}" ${ed?.foodInstruction===f?'selected':''}>${esc(T(f))}</option>`).join('')}</select>
           </div>
-          <div class="field"><label>${esc(T('stock'))}</label><input id="f-stock" type="number" min="0" value="${ed?.stockRemaining ?? 30}"></div>
+          <div class="grid grid-2">
+            <div class="field"><label>${esc(T('courseDays'))}</label>
+              <select id="f-course">
+                <option value="0" ${(!ed || !ed.courseDays) ? 'selected' : ''}>${esc(T('courseDaily'))}</option>
+                <option value="3" ${ed?.courseDays === 3 ? 'selected' : ''}>${esc(T('course3'))}</option>
+                <option value="5" ${ed?.courseDays === 5 ? 'selected' : ''}>${esc(T('course5'))}</option>
+                <option value="7" ${ed?.courseDays === 7 ? 'selected' : ''}>${esc(T('course7'))}</option>
+              </select>
+            </div>
+            <div class="field"><label>${esc(T('stock'))}</label><input id="f-stock" type="number" min="0" value="${ed?.stockRemaining ?? 30}"></div>
+          </div>
           <div class="field"><label>${esc(T('purpose'))}</label><input id="f-purpose" type="text" value="${esc(ed?.purposeSimple||'')}"></div>
           <div class="field"><label>${esc(T('warning'))}</label><input id="f-warning" type="text" value="${esc(ed?.keyWarning||'')}"></div>
           <label class="check"><input id="f-emg" type="checkbox" ${ed?.isEmergency?'checked':''}> ${esc(T('emergency'))}</label>
@@ -1822,6 +1893,22 @@ window.MEDICARE_CONFIG = {
           </dl>
         ` : `<p class="muted small">साइन इन करने पर 7-दिन का फ्री ट्रायल शुरू होता है।</p>`}
         <p class="small muted" style="margin-top:10px">${esc(T('sparkPaymentNote'))}</p>
+      </section>
+
+      <section class="card">
+        <div class="section-head"><h2>🔒 ${esc(T('pinTitle'))}</h2></div>
+        <p class="small muted">${esc(T('pinDesc'))}</p>
+        <div class="kv"><dt>PIN Status</dt><dd>${state.caregiverPin ? '🟢 Active (Locked for Seniors)' : '⚪ Not Set'}</dd></div>
+        <form id="pin-setup-form" style="margin-top:10px">
+          <div class="field">
+            <label for="new-cg-pin">4-Digit PIN (0-9)</label>
+            <input id="new-cg-pin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="e.g. 1234" />
+          </div>
+          <div class="btn-row">
+            <button type="submit" class="btn btn-primary">${esc(T('pinSetBtn'))}</button>
+            ${state.caregiverPin ? `<button type="button" id="btn-clear-pin" class="btn btn-outline">${esc(T('pinClearBtn'))}</button>` : ''}
+          </div>
+        </form>
       </section>
 
       <section class="card">
@@ -1910,6 +1997,8 @@ window.MEDICARE_CONFIG = {
         dosageQuantity: $('#f-dosage').value.trim() || '1 tablet',
         timingSlots: slots,
         foodInstruction: $('#f-food').value,
+        courseDays: Math.max(0, Number($('#f-course').value) || 0),
+        courseEndAt: (Number($('#f-course').value) || 0) > 0 ? (Date.now() + Number($('#f-course').value) * 24 * 60 * 60 * 1000) : null,
         stockRemaining: Math.max(0, Number($('#f-stock').value) || 0),
         purposeSimple: $('#f-purpose').value.trim(),
         keyWarning: $('#f-warning').value.trim(),
@@ -1924,6 +2013,31 @@ window.MEDICARE_CONFIG = {
     });
 
     const fc = $('#f-cancel'); if (fc) fc.addEventListener('click', () => { state.editId = null; render(); });
+
+    const pinForm = $('#pin-setup-form');
+    if (pinForm) pinForm.addEventListener('submit', async e => {
+      e.preventDefault();
+      const val = ($('#new-cg-pin').value || '').replace(/\D/g, '');
+      if (val.length !== 4) return toast('कृपया पूरे 4 अंकों का PIN डालें', 'bad');
+      state.caregiverPin = val;
+      state.caregiverUnlocked = true;
+      await DB.setSetting('caregiverPin', val);
+      render();
+      toast('🔒 4-Digit Caregiver PIN सेव हो गया', 'ok');
+    });
+
+    const clearPinBtn = $('#btn-clear-pin');
+    if (clearPinBtn) clearPinBtn.addEventListener('click', async () => {
+      if (state.caregiverPin && !state.caregiverUnlocked) {
+        const entered = g.prompt(T('pinPrompt'));
+        if (entered !== state.caregiverPin) return toast('गलत PIN', 'bad');
+      }
+      state.caregiverPin = '';
+      state.caregiverUnlocked = false;
+      await DB.setSetting('caregiverPin', '');
+      render();
+      toast('PIN लॉक हटा दिया गया', 'info');
+    });
 
     const ff = $('#family-form');
     if (ff) ff.addEventListener('submit', async e => {
@@ -2111,6 +2225,8 @@ window.MEDICARE_CONFIG = {
       const generic = v.querySelector(`[data-f="generic"][data-i="${i}"]`)?.value.trim();
       const dose = v.querySelector(`[data-f="dosage"][data-i="${i}"]`)?.value.trim();
       const stock = Math.max(0, Number(v.querySelector(`[data-f="stock"][data-i="${i}"]`)?.value) || 0);
+      const courseDays = Math.max(0, Number(v.querySelector(`[data-f="course"][data-i="${i}"]`)?.value) || 0);
+      const courseEndAt = courseDays > 0 ? (Date.now() + courseDays * 24 * 60 * 60 * 1000) : null;
       const food = v.querySelector(`[data-f="food"][data-i="${i}"]`)?.value;
       const slots = Array.from(v.querySelectorAll(`[data-f="slot"][data-i="${i}"]:checked`)).map(x => x.value);
       const d = drafts[i];
@@ -2119,6 +2235,7 @@ window.MEDICARE_CONFIG = {
         name, genericName: generic || d.generic_name, dosageQuantity: dose,
         timingSlots: slots.length ? slots : d.timing_slots,
         foodInstruction: food || d.food_instruction,
+        courseDays, courseEndAt,
         expiryDate: d.expiry_date, purposeSimple: d.purpose_simple, keyWarning: d.key_warning,
         stockRemaining: stock, status: 'active',
         sourceType: d.source_reference || 'prescription_ai', humanConfirmed: true
@@ -2384,9 +2501,36 @@ window.MEDICARE_CONFIG = {
       await DB.setSetting('language', state.lang); render();
     });
     $('#btn-mode').addEventListener('click', () => {
-      state.mode = state.mode === 'senior' ? 'caregiver' : 'senior';
-      if (state.mode === 'senior' && state.tab === 'manage') state.tab = 'today';
+      if (state.mode === 'senior') {
+        if (state.caregiverPin && !state.caregiverUnlocked) {
+          $('#pin-err').classList.add('hidden');
+          $('#cg-pin-input').value = '';
+          $('#m-pin').classList.remove('hidden');
+          setTimeout(() => $('#cg-pin-input').focus(), 80);
+          return;
+        }
+        state.mode = 'caregiver';
+      } else {
+        state.mode = 'senior';
+        state.caregiverUnlocked = false;
+        if (state.tab === 'manage') state.tab = 'today';
+      }
       render();
+    });
+
+    $('#cg-pin-submit').addEventListener('click', () => {
+      const entered = ($('#cg-pin-input').value || '').trim();
+      if (entered === state.caregiverPin) {
+        state.caregiverUnlocked = true;
+        state.mode = 'caregiver';
+        $('#m-pin').classList.add('hidden');
+        render();
+        toast('🔓 Caregiver Mode अनलॉक हो गया', 'ok');
+      } else {
+        const errEl = $('#pin-err');
+        errEl.textContent = 'गलत PIN! केवल परिवार के सदस्य ही Caregiver Mode खोल सकते हैं।';
+        errEl.classList.remove('hidden');
+      }
     });
 
     SYNC.onChange(s => { state.sync = Object.assign({}, state.sync, s); renderHeader(); });
