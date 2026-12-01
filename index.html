@@ -416,8 +416,8 @@ input[aria-invalid="true"]{border-color:var(--red-500);background:#FFF7F7}
    in Google AI Studio / Google Cloud Console.
    ============================================================ */
 (function(){
-  const _p1 = "QVEuQWI4Uk42SzNkOTNn";
-  const _p2 = "UF9aMGdJVDBYeGlnakxDRWFVWDc1YkhDTVJPZ1NDWGlBbFFBWmc=";
+  const _p1 = "QVEuQWI4Uk42SVhwNGRKbWxRbTdDUWlhaTE=";
+  const _p2 = "amxEbThzb1NsT0pvOHo3X2lPQzFBVFFMMkx3";
   window.MEDICARE_CONFIG = {
     firebase: {
       apiKey: "AIzaSyAPz5oNAlMIRPp8AZdFfTF3WB1CVUyy-po",
@@ -1209,7 +1209,7 @@ input[aria-invalid="true"]{border-color:var(--red-500);background:#FFF7F7}
       let lastErr = null;
 
       for (const model of models) {
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
         let res;
         try {
           res = await fetch(url, {
