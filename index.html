@@ -1,0 +1,2617 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0F4C81" />
+  <title>Medicare 100× — Elderly Medication Manager</title>
+  
+  <style>
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-alt: #F1F5F9;
+  --text: #0F172A;
+  --text-muted: #334155;
+  --border: #CBD5E1;
+  --primary: #0F4C81;
+  --primary-hover: #0B3A63;
+  --primary-light: #E0F2FE;
+  --success: #065F46;
+  --success-bg: #D1FAE5;
+  --warning: #92400E;
+  --warning-bg: #FEF3C7;
+  --danger: #991B1B;
+  --danger-bg: #FEE2E2;
+  --radius: 16px;
+  --focus-ring: 0 0 0 4px rgba(15, 76, 129, 0.35);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  font-size: 20px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--text);
+  background: var(--bg);
+  padding-bottom: 108px;
+}
+
+h1 { font-size: 1.6rem; line-height: 1.25; margin: 0 0 0.4rem; font-weight: 800; }
+h2 { font-size: 1.35rem; line-height: 1.3; margin: 0 0 0.5rem; font-weight: 800; }
+h3 { font-size: 1.15rem; line-height: 1.35; margin: 0 0 0.4rem; font-weight: 700; }
+p { margin: 0 0 0.75rem; }
+
+button, a.btn, input, select, textarea { font-family: inherit; font-size: 1rem; }
+
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+  box-shadow: var(--focus-ring);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 58px;
+  min-width: 56px;
+  padding: 12px 20px;
+  border-radius: 14px;
+  border: 2px solid transparent;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+.btn:active { transform: scale(0.98); }
+.btn-primary { background: var(--primary); color: #FFFFFF; }
+.btn-primary:hover { background: var(--primary-hover); }
+.btn-success { background: var(--success); color: #FFFFFF; }
+.btn-warning { background: var(--warning); color: #FFFFFF; }
+.btn-danger { background: var(--danger); color: #FFFFFF; }
+.btn-whatsapp { background: #15803D; color: #FFFFFF; }
+.btn-outline { background: var(--surface); color: var(--text); border-color: var(--border); }
+.btn-outline:hover { background: var(--surface-alt); }
+.btn-block { width: 100%; }
+
+.camera-hero-card {
+  background: linear-gradient(135deg, #0F4C81 0%, #1E3A8A 100%);
+  color: #FFFFFF;
+  border-radius: 20px;
+  padding: 22px;
+  margin-bottom: 18px;
+  box-shadow: 0 8px 20px rgba(15, 76, 129, 0.25);
+}
+.camera-hero-btn {
+  width: 100%;
+  min-height: 68px;
+  background: #FFFFFF;
+  color: #0F4C81;
+  border: none;
+  border-radius: 16px;
+  font-size: 1.15rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+.camera-hero-btn:active { transform: scale(0.98); }
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--primary);
+  color: #FFFFFF;
+  padding: 14px 16px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+}
+.header-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.brand-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+.header-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.header-pill {
+  min-height: 52px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.header-pill[aria-pressed="true"] {
+  background: #FFFFFF;
+  color: var(--primary);
+}
+
+.status-strip {
+  max-width: 960px;
+  margin: 12px auto 0;
+  padding: 0 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  border: 2px solid transparent;
+}
+.badge-synced { background: var(--success-bg); color: var(--success); border-color: #6EE7B7; }
+.badge-pending { background: var(--warning-bg); color: var(--warning); border-color: #FCD34D; }
+.badge-offline { background: var(--surface-alt); color: var(--text); border-color: var(--border); }
+.badge-failed { background: var(--danger-bg); color: var(--danger); border-color: #FCA5A5; }
+
+.container {
+  max-width: 960px;
+  margin: 16px auto;
+  padding: 0 16px;
+}
+
+.card {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 18px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+}
+.alert {
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 16px;
+  border: 2px solid;
+  font-weight: 600;
+}
+.alert-info { background: var(--primary-light); color: var(--primary); border-color: #7DD3FC; }
+.alert-warning { background: var(--warning-bg); color: var(--warning); border-color: #F59E0B; }
+.alert-danger { background: var(--danger-bg); color: var(--danger); border-color: #EF4444; }
+.alert-success { background: var(--success-bg); color: var(--success); border-color: #10B981; }
+
+.next-dose-card {
+  background: #EFF6FF;
+  border: 3px solid var(--primary);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.slot-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: var(--surface-alt);
+  border-left: 6px solid var(--primary);
+  border-radius: 10px;
+  margin: 22px 0 12px;
+}
+.med-card {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 14px;
+}
+.med-card.med-taken { border-color: var(--success); background: #F0FDF4; }
+.med-card.med-missed { border-color: var(--danger); background: #FEF2F2; }
+.med-card.med-snoozed { border-color: var(--warning); background: #FFFBEB; }
+.med-card.med-emergency { border: 3px solid var(--danger); }
+
+.med-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.med-name { font-size: 1.25rem; font-weight: 800; color: var(--text); }
+.med-dose { font-size: 1rem; font-weight: 700; color: var(--primary); }
+.med-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.form-group { margin-bottom: 16px; }
+label { display: block; font-weight: 700; margin-bottom: 6px; color: var(--text); }
+input[type="text"], input[type="password"], input[type="number"], input[type="time"], input[type="tel"], input[type="email"], select, textarea {
+  width: 100%;
+  min-height: 56px;
+  padding: 12px 14px;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+}
+.checkbox-group { display: flex; flex-wrap: wrap; gap: 12px; }
+.checkbox-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 10px 16px;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  cursor: pointer;
+  font-weight: 700;
+}
+.checkbox-pill input { width: 24px; height: 24px; }
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background: var(--surface);
+  border-top: 3px solid var(--border);
+  display: flex;
+  justify-content: space-around;
+  padding: 6px 8px;
+  box-shadow: 0 -4px 12px rgba(15, 23, 42, 0.08);
+}
+.nav-btn {
+  flex: 1;
+  min-height: 64px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-weight: 700;
+  font-size: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border-radius: 12px;
+  cursor: pointer;
+  padding: 6px 4px;
+}
+.nav-btn.active { background: var(--primary-light); color: var(--primary); }
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(15, 23, 42, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.modal-card {
+  width: 100%;
+  max-width: 580px;
+  max-height: 92vh;
+  overflow-y: auto;
+  background: var(--surface);
+  border: 4px solid var(--primary);
+  border-radius: 20px;
+  padding: 24px;
+}
+.hidden { display: none !important; }
+.uncertain-field { border: 3px solid #D97706 !important; background: #FFFBEB !important; }
+
+@media print {
+  .app-header, .bottom-nav, .no-print { display: none !important; }
+  body { background: #FFFFFF; padding: 0; font-size: 12pt; }
+  .card { border: 1px solid #94A3B8; box-shadow: none; break-inside: avoid; }
+}
+  </style>
+  <script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
+</head>
+<body>
+  <input type="file" id="direct-camera-input" accept="image/*" capture="environment" class="hidden" />
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-title">
+        <span aria-hidden="true">💊</span>
+        <span id="app-title-text">Medicare 100×</span>
+      </div>
+      <div class="header-controls">
+        <button id="btn-toggle-lang" class="header-pill" type="button" aria-label="Switch Language">हिंदी / Hinglish</button>
+        <button id="btn-toggle-mode" class="header-pill" type="button" aria-pressed="false">Caregiver Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="status-strip">
+    <span id="sync-badge" class="badge badge-synced" role="status" aria-live="polite">✓ All Saved &amp; Synced</span>
+    <span id="ai-mode-badge" class="badge badge-pending">🤖 AI: Demo Mode</span>
+    <span id="family-status-badge" class="badge badge-offline">👪 Family Alert: Not Linked</span>
+  </div>
+
+  <main id="main-content" class="container" role="main">
+    <p>Loading your medicines...</p>
+  </main>
+
+  <div id="toast-banner" class="alert alert-info hidden" style="position:fixed;top:80px;left:50%;transform:translateX(-50%);z-index:90;max-width:92vw;" role="alert"></div>
+
+  <!-- Active 5-Second Repeating Alarm Modal -->
+  <div id="alarm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Medicine Reminder">
+    <div class="modal-card" id="alarm-modal-body"></div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="delete-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Confirm Delete">
+    <div class="modal-card">
+      <h2>Delete Medicine?</h2>
+      <p>Past dose history will be preserved, and this medicine will be removed from daily reminders.</p>
+      <div class="med-actions">
+        <button id="btn-confirm-delete" class="btn btn-danger" type="button">Yes, Delete</button>
+        <button id="btn-cancel-delete" class="btn btn-outline" type="button">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <nav id="bottom-nav" class="bottom-nav" aria-label="Primary Navigation"></nav>
+
+  <script>
+window.MEDICARE_CONFIG = {
+  firebase: {
+    apiKey: "REPLACE_WITH_FIREBASE_WEB_API_KEY",
+    authDomain: "REPLACE_WITH_PROJECT_ID.firebaseapp.com",
+    databaseURL: "https://REPLACE_WITH_PROJECT_ID-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "REPLACE_WITH_PROJECT_ID",
+    storageBucket: "REPLACE_WITH_PROJECT_ID.appspot.com",
+    messagingSenderId: "REPLACE_WITH_SENDER_ID",
+    appId: "REPLACE_WITH_APP_ID"
+  },
+  functionsBaseUrl: "",
+  vapidPublicKey: "",
+  isConfigured() {
+    return (
+      this.firebase &&
+      this.firebase.apiKey &&
+      !this.firebase.apiKey.startsWith("REPLACE_WITH_")
+    );
+  }
+};
+  </script>
+
+  <script>
+(function (global) {
+  const DICT = {
+    en: {
+      appTitle: 'Medicare 100×',
+      seniorMode: 'Senior Mode',
+      caregiverMode: 'Caregiver Mode',
+      langSwitch: 'हिंदी / Hinglish',
+      navToday: 'Today',
+      navScan: '📷 Scan',
+      navEmergency: 'Emergency',
+      navManage: 'Manage',
+      navAccount: 'Family & Plan',
+      syncSynced: 'All Saved & Synced',
+      syncPending: 'Saved Offline (Pending Sync)',
+      syncOffline: 'Offline Mode (Saved Locally)',
+      syncFailed: 'Sync Retry Needed',
+      scanHeroTitle: 'Add Medicine Automatically',
+      scanHeroSub: 'Point camera at medicine strip or doctor slip. Photo will NOT clutter your gallery.',
+      scanHeroBtn: '📷 Take Medicine Photo (AI Scan)',
+      nextMedicine: 'Next Medicine Due',
+      noNextMedicine: 'All medicines for today are completed or scheduled later.',
+      morning: '🌅 Morning',
+      afternoon: '☀️ Afternoon',
+      night: '🌙 Night',
+      taken: '✓ Taken',
+      missed: '✗ Not Taken',
+      snooze: '⏰ Snooze 10m',
+      speak: '🔊 Listen',
+      stopSpeak: '⏹ Stop Voice',
+      alertFamilyBtn: '📲 Alert Family on WhatsApp',
+      speechUnavailable: 'Voice readout is not supported on this browser.',
+      after_food: 'Take after food',
+      before_food: 'Take before food',
+      with_food: 'Take with food',
+      anytime: 'Take anytime',
+      lowStockWarning: 'Low Stock: Only {count} doses left! Please refill.',
+      stockRemaining: 'Stock left: {count}',
+      status_taken: 'Taken',
+      status_missed: 'Missed',
+      status_snoozed: 'Snoozed',
+      status_pending: 'Due / Upcoming',
+      emergencyTitle: '🚨 Emergency Medicines',
+      emergencyDesc: 'Always accessible offline and even if subscription expires.',
+      noEmergencyMeds: 'No emergency medicines marked yet. Caregivers can mark critical medicines as Emergency.',
+      addMedTitle: 'Add New Medicine',
+      scanTitle: 'AI Prescription & Strip Scanner',
+      scanDisclaimer: 'MEDICAL SAFETY NOTICE: AI extraction is NOT a medical diagnosis or substitute for a doctor’s advice. Uncertain items are highlighted and MUST be confirmed by a human before saving.',
+      confirmHumanLabel: 'I have verified these medicine details against the doctor’s prescription / strip.',
+      alarmTitle: '⏰ Time for Your Medicine!',
+      dismiss: 'Dismiss',
+      pwaLimitationsTitle: 'Important Reminder & Background Alarm Info',
+      pwaLimitationsBody: 'Web apps and PWAs can play alarms and vibrate while open. If your phone battery saver closes the browser or the app is force-stopped, browser timers cannot ring. Install the app to your Home Screen, allow Notifications, and disable battery optimization for Chrome for best reliability.',
+      installApp: '📲 Install App on Phone',
+      enableNotifications: '🔔 Allow Notifications',
+      trialBanner: '7-Day Free Trial active ({days} days left). Saved medicines & emergency list always stay free.',
+      trialExpiredBanner: 'Trial expired: AI Scanning & new cloud sync are paused. Your saved medicines, schedules & emergency list remain 100% accessible.',
+      upgradeMonthly: 'Subscribe ₹99 / Month',
+      upgradeYearly: 'Subscribe ₹799 / Year',
+      pause: 'Pause',
+      resume: 'Resume',
+      complete: 'Complete Course',
+      delete: 'Delete',
+      edit: 'Edit',
+      save: 'Save Medicine',
+      cancel: 'Cancel'
+    },
+    hi: {
+      appTitle: 'Medicare 100×',
+      seniorMode: 'सीनियर मोड',
+      caregiverMode: 'केयरगिवर मोड',
+      langSwitch: 'English',
+      navToday: 'आज की दवा',
+      navScan: '📷 फोटो स्कैन',
+      navEmergency: 'इमरजेंसी',
+      navManage: 'दवा जोड़ें',
+      navAccount: 'परिवार / प्लान',
+      syncSynced: 'डेटा सुरक्षित है',
+      syncPending: 'ऑफ़लाइन सेव (सिंक बाकी)',
+      syncOffline: 'ऑफ़लाइन मोड (फोन में सेव)',
+      syncFailed: 'सिंक दोबारा करें',
+      scanHeroTitle: 'बिना टाइप किए दवा जोड़ें',
+      scanHeroSub: 'दवा के पत्ते या डॉक्टर के पर्चे की फोटो लें। फोटो गैलरी में सेव नहीं होगी, सीधे दवा का नाम और समय सेव होगा।',
+      scanHeroBtn: '📷 दवा की फोटो खींचें (AI Scan)',
+      nextMedicine: 'अगली दवा का समय',
+      noNextMedicine: 'आज की सभी दवाइयाँ पूरी हो चुकी हैं।',
+      morning: '🌅 सुबह (Morning)',
+      afternoon: '☀️ दोपहर (Afternoon)',
+      night: '🌙 रात (Night)',
+      taken: '✓ ले ली (Taken)',
+      missed: '✗ नहीं ली (Missed)',
+      snooze: '⏰ 10 मिनट बाद',
+      speak: '🔊 सुनें (Voice)',
+      stopSpeak: '⏹ आवाज़ रोकें',
+      alertFamilyBtn: '📲 परिवार को WhatsApp अलर्ट भेजें',
+      speechUnavailable: 'इस ब्राउज़र में वॉइस सुविधा उपलब्ध नहीं है।',
+      after_food: 'नाश्ते/खाने के बाद लें',
+      before_food: 'खाने से पहले लें',
+      with_food: 'खाने के साथ लें',
+      anytime: 'किसी भी समय ले सकते हैं',
+      lowStockWarning: 'कम स्टॉक: केवल {count} खुराक बची हैं! नई दवा मंगाएं।',
+      stockRemaining: 'बचा स्टॉक: {count}',
+      status_taken: 'ले ली गई',
+      status_missed: 'छूट गई',
+      status_snoozed: 'बाद के लिए टाली',
+      status_pending: 'लेनी बाकी है',
+      emergencyTitle: '🚨 इमरजेंसी दवाइयाँ',
+      emergencyDesc: 'यह सूची बिना इंटरनेट और प्लान खत्म होने के बाद भी हमेशा उपलब्ध रहती है।',
+      noEmergencyMeds: 'अभी कोई इमरजेंसी दवा नहीं जुड़ी है। केयरगिवर ज़रूरी दवा को इमरजेंसी मार्क कर सकते हैं।',
+      addMedTitle: 'नई दवा जोड़ें',
+      scanTitle: 'AI पर्चा और दवा स्कैनर',
+      scanDisclaimer: 'ज़रूरी चेतावनी: AI स्कैन डॉक्टर की सलाह का विकल्प नहीं है। कम भरोसे वाले या संदिग्ध शब्दों को पीले रंग में दिखाया गया है — सेव करने से पहले खुद पर्चा देखकर पुष्टि करें।',
+      confirmHumanLabel: 'मैंने डॉक्टर के पर्चे / दवा के पत्ते से सभी जानकारी की पुष्टि कर ली है।',
+      alarmTitle: '⏰ दवा लेने का समय हो गया है!',
+      dismiss: 'बंद करें',
+      pwaLimitationsTitle: 'अलार्म और रिमाइंडर की ज़रूरी जानकारी',
+      pwaLimitationsBody: 'ऐप खुला होने पर अलार्म और वाइब्रेशन काम करता है। अगर फोन की बैटरी सेवर सेटिंग ऐप को बंद कर दे, तो ब्राउज़र अलार्म नहीं बज सकता। बेहतर रिमाइंडर के लिए ऐप को होम स्क्रीन पर इंस्टॉल करें और नोटिफिकेशन ऑन रखें।',
+      installApp: '📲 फोन में ऐप इंस्टॉल करें',
+      enableNotifications: '🔔 नोटिफिकेशन चालू करें',
+      trialBanner: '7-दिन का फ्री ट्रायल चालू है ({days} दिन बाकी)। आपकी सेव दवाइयाँ हमेशा फ्री रहेंगी।',
+      trialExpiredBanner: 'ट्रायल समाप्त: नया AI स्कैन बंद है, लेकिन आपकी सभी सेव दवाइयाँ, समय और इमरजेंसी सूची हमेशा खुली रहेगी।',
+      upgradeMonthly: '₹99 / महीना प्लान लें',
+      upgradeYearly: '₹799 / साल प्लान लें',
+      pause: 'रोकें (Pause)',
+      resume: 'फिर शुरू करें',
+      complete: 'कोर्स पूरा',
+      delete: 'हटाएं',
+      edit: 'बदलें',
+      save: 'दवा सेव करें',
+      cancel: 'रद्द करें'
+    }
+  };
+
+  let currentLang = 'hi';
+
+  const MedicareI18n = {
+    setLang(lang) {
+      currentLang = DICT[lang] ? lang : 'hi';
+      if (typeof document !== 'undefined') {
+        document.documentElement.lang = currentLang === 'hi' ? 'hi-IN' : 'en-IN';
+      }
+      return currentLang;
+    },
+    getLang() {
+      return currentLang;
+    },
+    t(key, vars = {}) {
+      let str = (DICT[currentLang] && DICT[currentLang][key]) || DICT.en[key] || key;
+      Object.entries(vars).forEach(([k, v]) => {
+        str = str.replace(new RegExp(`\{${k}\}`, 'g'), String(v));
+      });
+      return str;
+    },
+    buildVoiceInstruction(med, slot) {
+      const slotHi = slot === 'morning' ? 'Subah' : slot === 'afternoon' ? 'Dopahar' : 'Raat ko';
+      const slotEn = slot === 'morning' ? 'In the morning' : slot === 'afternoon' ? 'In the afternoon' : 'At night';
+      const foodHi =
+        med.foodInstruction === 'after_food' ? 'nashte ya khane ke baad' :
+        med.foodInstruction === 'before_food' ? 'khane se pehle' :
+        med.foodInstruction === 'with_food' ? 'khane ke saath' : '';
+      const foodEn =
+        med.foodInstruction === 'after_food' ? 'after food' :
+        med.foodInstruction === 'before_food' ? 'before food' :
+        med.foodInstruction === 'with_food' ? 'with food' : 'anytime';
+
+      if (currentLang === 'hi') {
+        return `${slotHi} ${foodHi} ${med.name}, ${med.dosageQuantity} leni hai. ${med.purposeSimple || ''}`.trim();
+      }
+      return `${slotEn}, take ${med.dosageQuantity} of ${med.name} ${foodEn}. ${med.purposeSimple || ''}`.trim();
+    }
+  };
+
+  global.MedicareI18n = MedicareI18n;
+})(typeof window !== 'undefined' ? window : globalThis);
+  </script>
+
+  <script>
+(function (global) {
+  const DB_NAME = 'Medicare100xDB';
+  const DB_VERSION = 1;
+  let dbInstance = null;
+
+  function generateId(prefix = 'id') {
+    if (typeof crypto !== 'undefined' && crypto.randomUUID) {
+      return `${prefix}_${crypto.randomUUID()}`;
+    }
+    return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
+  }
+
+  function openDB() {
+    if (dbInstance) return Promise.resolve(dbInstance);
+    return new Promise((resolve, reject) => {
+      if (typeof indexedDB === 'undefined') {
+        return reject(new Error('IndexedDB is not supported in this browser.'));
+      }
+      const req = indexedDB.open(DB_NAME, DB_VERSION);
+      req.onupgradeneeded = (e) => {
+        const db = e.target.result;
+        if (!db.objectStoreNames.contains('medicines')) {
+          const medStore = db.createObjectStore('medicines', { keyPath: 'id' });
+          medStore.createIndex('status', 'status', { unique: false });
+          medStore.createIndex('updatedAt', 'updatedAt', { unique: false });
+        }
+        if (!db.objectStoreNames.contains('dose_logs')) {
+          const logStore = db.createObjectStore('dose_logs', { keyPath: 'id' });
+          logStore.createIndex('medicineId', 'medicineId', { unique: false });
+          logStore.createIndex('operationId', 'operationId', { unique: true });
+          logStore.createIndex('localTimestamp', 'localTimestamp', { unique: false });
+          logStore.createIndex('dateSlotKey', 'dateSlotKey', { unique: false });
+        }
+        if (!db.objectStoreNames.contains('settings')) {
+          db.createObjectStore('settings', { keyPath: 'key' });
+        }
+        if (!db.objectStoreNames.contains('sync_queue')) {
+          const qStore = db.createObjectStore('sync_queue', { keyPath: 'operationId' });
+          qStore.createIndex('status', 'status', { unique: false });
+          qStore.createIndex('nextRetryAt', 'nextRetryAt', { unique: false });
+        }
+        if (!db.objectStoreNames.contains('scan_metadata')) {
+          const scanStore = db.createObjectStore('scan_metadata', { keyPath: 'scanId' });
+          scanStore.createIndex('timestamp', 'timestamp', { unique: false });
+        }
+      };
+      req.onsuccess = (e) => {
+        dbInstance = e.target.result;
+        resolve(dbInstance);
+      };
+      req.onerror = (e) => reject(e.target.error);
+    });
+  }
+
+  async function getAll(storeName) {
+    const db = await openDB();
+    return new Promise((resolve, reject) => {
+      const t = db.transaction(storeName, 'readonly');
+      const req = t.objectStore(storeName).getAll();
+      req.onsuccess = () => resolve(req.result || []);
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  async function getOne(storeName, key) {
+    const db = await openDB();
+    return new Promise((resolve, reject) => {
+      const t = db.transaction(storeName, 'readonly');
+      const req = t.objectStore(storeName).get(key);
+      req.onsuccess = () => resolve(req.result || null);
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  async function putOne(storeName, value) {
+    const db = await openDB();
+    return new Promise((resolve, reject) => {
+      const t = db.transaction(storeName, 'readwrite');
+      const req = t.objectStore(storeName).put(value);
+      req.onsuccess = () => resolve(value);
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  async function deleteOne(storeName, key) {
+    const db = await openDB();
+    return new Promise((resolve, reject) => {
+      const t = db.transaction(storeName, 'readwrite');
+      const req = t.objectStore(storeName).delete(key);
+      req.onsuccess = () => resolve(true);
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  function getTodayDateStr(ts = Date.now()) {
+    const d = new Date(ts);
+    const yyyy = d.getFullYear();
+    const mm = String(d.getMonth() + 1).padStart(2, '0');
+    const dd = String(d.getDate()).padStart(2, '0');
+    return `${yyyy}-${mm}-${dd}`;
+  }
+
+  const MedicareDB = {
+    generateId,
+    getTodayDateStr,
+    openDB,
+
+    async getAllMedicines() {
+      const all = await getAll('medicines');
+      return all.filter((m) => m.status !== 'deleted').sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+    },
+
+    async getMedicine(id) {
+      return getOne('medicines', id);
+    },
+
+    async saveMedicine(med) {
+      const now = Date.now();
+      const record = {
+        ...med,
+        id: med.id || generateId('med'),
+        updatedAt: now
+      };
+      await putOne('medicines', record);
+      return record;
+    },
+
+    async getDoseLogs(limit = 100) {
+      const all = await getAll('dose_logs');
+      return all.sort((a, b) => (b.localTimestamp || 0) - (a.localTimestamp || 0)).slice(0, limit);
+    },
+
+    async getTodayDoseLogs() {
+      const today = getTodayDateStr();
+      const all = await getAll('dose_logs');
+      return all.filter((l) => l.dateStr === today);
+    },
+
+    async hasFinalDoseForSlot(medicineId, dateStr, slot) {
+      const all = await getAll('dose_logs');
+      return all.find(
+        (l) =>
+          l.medicineId === medicineId &&
+          l.dateStr === dateStr &&
+          l.slot === slot &&
+          (l.status === 'taken' || l.status === 'missed')
+      );
+    },
+
+    async recordDoseAction({ medicineId, slot, status, scheduledTime, recordedBy }) {
+      const med = await getOne('medicines', medicineId);
+      if (!med) throw new Error('Medicine not found');
+
+      const now = Date.now();
+      const dateStr = getTodayDateStr(now);
+
+      if (status === 'taken' || status === 'missed') {
+        const existing = await this.hasFinalDoseForSlot(medicineId, dateStr, slot);
+        if (existing) {
+          return { duplicate: true, log: existing, medicine: med };
+        }
+      }
+
+      let newStock = typeof med.stockRemaining === 'number' ? med.stockRemaining : 0;
+      if (status === 'taken' && newStock > 0) {
+        newStock = Math.max(0, newStock - 1);
+        med.stockRemaining = newStock;
+        med.updatedAt = now;
+        await putOne('medicines', med);
+      }
+
+      const log = {
+        id: generateId('log'),
+        operationId: generateId('op'),
+        medicineId,
+        medicineName: med.name,
+        slot,
+        dateStr,
+        dateSlotKey: `${dateStr}_${medicineId}_${slot}`,
+        scheduledTime: scheduledTime || new Date(now).toISOString(),
+        actualActionTime: new Date(now).toISOString(),
+        localTimestamp: now,
+        serverTimestamp: null,
+        status,
+        dosage: med.dosageQuantity,
+        remainingStock: newStock,
+        recordedBy: recordedBy || 'local_user'
+      };
+
+      await putOne('dose_logs', log);
+      return { duplicate: false, log, medicine: med };
+    },
+
+    async getSetting(key, fallback = null) {
+      const row = await getOne('settings', key);
+      return row ? row.value : fallback;
+    },
+
+    async setSetting(key, value) {
+      return putOne('settings', { key, value, updatedAt: Date.now() });
+    },
+
+    async enqueueSync(op) {
+      const item = {
+        operationId: op.operationId || generateId('op'),
+        path: op.path,
+        method: op.method || 'PUT',
+        payload: op.payload,
+        localTimestamp: op.localTimestamp || Date.now(),
+        status: 'pending',
+        retryCount: 0,
+        nextRetryAt: Date.now(),
+        lastError: null
+      };
+      await putOne('sync_queue', item);
+      return item;
+    },
+
+    async getSyncQueue() {
+      return getAll('sync_queue');
+    },
+
+    async updateSyncItem(item) {
+      return putOne('sync_queue', item);
+    },
+
+    async removeSyncItem(operationId) {
+      return deleteOne('sync_queue', operationId);
+    },
+
+    async saveScanMetadata(meta) {
+      return putOne('scan_metadata', meta);
+    },
+
+    async getScanMetadata() {
+      const all = await getAll('scan_metadata');
+      return all.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+    },
+
+    async clearAllLocalData() {
+      const stores = ['medicines', 'dose_logs', 'settings', 'sync_queue', 'scan_metadata'];
+      const db = await openDB();
+      await Promise.all(
+        stores.map(
+          (s) =>
+            new Promise((resolve, reject) => {
+              const t = db.transaction(s, 'readwrite');
+              const req = t.objectStore(s).clear();
+              req.onsuccess = () => resolve();
+              req.onerror = () => reject(req.error);
+            })
+        )
+      );
+    }
+  };
+
+  global.MedicareDB = MedicareDB;
+})(typeof window !== 'undefined' ? window : globalThis);
+  </script>
+
+  <script>
+(function (global) {
+  const MAX_RETRIES = 5;
+  let syncInProgress = false;
+  let statusListeners = [];
+  let currentStatus = navigator.onLine ? 'synced' : 'offline';
+
+  function notifyStatus(status, pendingCount = 0, failedCount = 0) {
+    currentStatus = status;
+    statusListeners.forEach((cb) => {
+      try {
+        cb({ status, pendingCount, failedCount });
+      } catch (e) {
+        console.error('[Sync] listener error:', e);
+      }
+    });
+  }
+
+  function shouldLocalWin(localUpdatedAt, serverUpdatedAt) {
+    if (!serverUpdatedAt) return true;
+    return Number(localUpdatedAt || 0) >= Number(serverUpdatedAt || 0);
+  }
+
+  const MedicareSync = {
+    onStatusChange(cb) {
+      statusListeners.push(cb);
+      this.refreshStatus();
+    },
+
+    getStatus() {
+      return currentStatus;
+    },
+
+    async refreshStatus() {
+      const queue = await global.MedicareDB.getSyncQueue();
+      const pending = queue.filter((q) => q.status === 'pending').length;
+      const failed = queue.filter((q) => q.status === 'failed').length;
+      if (!navigator.onLine) {
+        notifyStatus('offline', pending, failed);
+      } else if (failed > 0) {
+        notifyStatus('failed', pending, failed);
+      } else if (pending > 0) {
+        notifyStatus('pending', pending, failed);
+      } else {
+        notifyStatus('synced', 0, 0);
+      }
+    },
+
+    async queueOperation(path, payload, operationId = null) {
+      await global.MedicareDB.enqueueSync({
+        operationId: operationId || global.MedicareDB.generateId('op'),
+        path,
+        payload,
+        localTimestamp: Date.now()
+      });
+      await this.refreshStatus();
+      if (navigator.onLine) {
+        this.processQueue();
+      } else if ('serviceWorker' in navigator && 'SyncManager' in window) {
+        try {
+          const reg = await navigator.serviceWorker.ready;
+          await reg.sync.register('medicare-sync-queue');
+        } catch (_) {}
+      }
+    },
+
+    async processQueue(firebaseDb = null, activeUid = null) {
+      if (syncInProgress || !navigator.onLine) {
+        await this.refreshStatus();
+        return;
+      }
+      syncInProgress = true;
+      try {
+        const queue = await global.MedicareDB.getSyncQueue();
+        const now = Date.now();
+        const dueItems = queue.filter((q) => q.status === 'pending' && q.nextRetryAt <= now);
+
+        for (const item of dueItems) {
+          try {
+            if (firebaseDb && activeUid && global.MEDICARE_CONFIG?.isConfigured()) {
+              const ref = firebaseDb.ref(`users/${activeUid}/${item.path}`);
+              const snap = await ref.once('value');
+              const existing = snap.val();
+
+              if (existing && existing.updatedAt && !shouldLocalWin(item.localTimestamp, existing.updatedAt)) {
+                await global.MedicareDB.removeSyncItem(item.operationId);
+                continue;
+              }
+              if (item.path.startsWith('history_logs/') && existing) {
+                await global.MedicareDB.removeSyncItem(item.operationId);
+                continue;
+              }
+
+              await ref.set({
+                ...item.payload,
+                serverSyncedAt: Date.now()
+              });
+            }
+            await global.MedicareDB.removeSyncItem(item.operationId);
+          } catch (err) {
+            item.retryCount = (item.retryCount || 0) + 1;
+            item.lastError = err.message || 'Sync error';
+            if (item.retryCount >= MAX_RETRIES) {
+              item.status = 'failed';
+            } else {
+              const backoffMs = Math.min(60000, Math.pow(2, item.retryCount) * 1000);
+              item.nextRetryAt = Date.now() + backoffMs;
+            }
+            await global.MedicareDB.updateSyncItem(item);
+          }
+        }
+      } finally {
+        syncInProgress = false;
+        await this.refreshStatus();
+      }
+    },
+
+    shouldLocalWin
+  };
+
+  if (typeof window !== 'undefined') {
+    window.addEventListener('online', () => MedicareSync.processQueue());
+    window.addEventListener('offline', () => MedicareSync.refreshStatus());
+  }
+
+  global.MedicareSync = MedicareSync;
+})(typeof window !== 'undefined' ? window : globalThis);
+  </script>
+
+  <script>
+(function (global) {
+  function isSupported() {
+    return typeof window !== 'undefined' && 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
+  }
+
+  const MedicareSpeech = {
+    isSupported,
+
+    stop() {
+      if (isSupported()) {
+        window.speechSynthesis.cancel();
+      }
+    },
+
+    speak(text, lang = 'hi', onEnd = null, onError = null) {
+      if (!isSupported()) {
+        if (onError) onError('Speech synthesis is unavailable in this browser.');
+        return false;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = lang === 'hi' ? 'hi-IN' : 'en-IN';
+        utter.rate = 0.88;
+        utter.pitch = 1.0;
+
+        const voices = window.speechSynthesis.getVoices();
+        if (voices && voices.length > 0) {
+          const preferred =
+            voices.find((v) => v.lang.toLowerCase().startsWith(lang === 'hi' ? 'hi' : 'en-in')) ||
+            voices.find((v) => v.lang.toLowerCase().startsWith(lang === 'hi' ? 'hi' : 'en'));
+          if (preferred) utter.voice = preferred;
+        }
+
+        if (onEnd) utter.onend = onEnd;
+        if (onError) utter.onerror = (e) => onError(e.error || 'Speech error');
+
+        window.speechSynthesis.speak(utter);
+        return true;
+      } catch (err) {
+        if (onError) onError(err.message);
+        return false;
+      }
+    }
+  };
+
+  global.MedicareSpeech = MedicareSpeech;
+})(typeof window !== 'undefined' ? window : globalThis);
+  </script>
+
+  <script>
+(function (global) {
+  let checkInterval = null;
+  let alarmRepeatInterval = null;
+  let activeAlarm = null;
+  let audioCtx = null;
+  let triggeredTodayKeys = new Set();
+
+  function playChime() {
+    try {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContext) return;
+      if (!audioCtx) audioCtx = new AudioContext();
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      const now = audioCtx.currentTime;
+      [523.25, 659.25, 783.99].forEach((freq, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now + idx * 0.16);
+        gain.gain.setValueAtTime(0.001, now + idx * 0.16);
+        gain.gain.exponentialRampToValueAtTime(0.25, now + idx * 0.16 + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.16 + 0.35);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + idx * 0.16);
+        osc.stop(now + idx * 0.16 + 0.38);
+      });
+    } catch (_) {}
+  }
+
+  function vibrateDevice() {
+    if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+      navigator.vibrate([300, 150, 300, 150, 300]);
+    }
+  }
+
+  function parseTimeToMinutes(hhmm) {
+    if (!hhmm || !hhmm.includes(':')) return null;
+    const [h, m] = hhmm.split(':').map(Number);
+    if (Number.isNaN(h) || Number.isNaN(m)) return null;
+    return h * 60 + m;
+  }
+
+  const MedicareReminders = {
+    getNotificationPermission() {
+      if (typeof Notification === 'undefined') return 'unsupported';
+      return Notification.permission;
+    },
+
+    async requestPermission() {
+      if (typeof Notification === 'undefined') return 'unsupported';
+      const perm = await Notification.requestPermission();
+      return perm;
+    },
+
+    async subscribeWebPush() {
+      if (!('serviceWorker' in navigator) || !('PushManager' in window)) {
+        return { supported: false, reason: 'PushManager not supported on this browser.' };
+      }
+      const vapidKey = global.MEDICARE_CONFIG?.vapidPublicKey;
+      if (!vapidKey) {
+        return { supported: true, configured: false, reason: 'VAPID public key not configured yet.' };
+      }
+      const reg = await navigator.serviceWorker.ready;
+      const sub = await reg.pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: vapidKey
+      });
+      return { supported: true, configured: true, subscription: sub.toJSON() };
+    },
+
+    async showBrowserNotification(med, slot) {
+      if (typeof Notification === 'undefined' || Notification.permission !== 'granted') return;
+      const title = `Medicare 100× — ${med.name}`;
+      const body = `${med.dosageQuantity} (${slot})`;
+      try {
+        if ('serviceWorker' in navigator) {
+          const reg = await navigator.serviceWorker.ready;
+          await reg.showNotification(title, {
+            body,
+            tag: `med-${med.id}-${slot}`,
+            requireInteraction: true,
+            vibrate: [300, 150, 300],
+            data: { medicineId: med.id, slot },
+            actions: [
+              { action: 'taken', title: '✓ Taken' },
+              { action: 'snooze', title: '⏰ Snooze 10m' }
+            ]
+          });
+          return;
+        }
+        new Notification(title, { body });
+      } catch (_) {}
+    },
+
+    startActiveAlarm(med, slot, onTriggerModal) {
+      this.stopActiveAlarm();
+      activeAlarm = { med, slot, startedAt: Date.now() };
+      playChime();
+      vibrateDevice();
+      this.showBrowserNotification(med, slot);
+      if (onTriggerModal) onTriggerModal(med, slot);
+
+      alarmRepeatInterval = setInterval(() => {
+        if (!activeAlarm) return;
+        playChime();
+        vibrateDevice();
+      }, 5000);
+    },
+
+    stopActiveAlarm() {
+      activeAlarm = null;
+      if (alarmRepeatInterval) {
+        clearInterval(alarmRepeatInterval);
+        alarmRepeatInterval = null;
+      }
+    },
+
+    async evaluateDueReminders(medicines, slotTimes, todayLogs, onDue) {
+      const now = new Date();
+      const nowMins = now.getHours() * 60 + now.getMinutes();
+      const todayStr = global.MedicareDB.getTodayDateStr(now.getTime());
+
+      for (const med of medicines) {
+        if (med.status !== 'active' || !med.humanConfirmed) continue;
+        const slots = Array.isArray(med.timingSlots) ? med.timingSlots : [];
+        for (const slot of slots) {
+          const slotTimeStr = (med.customTimes && med.customTimes[slot]) || slotTimes[slot] || '08:00';
+          const dueMins = parseTimeToMinutes(slotTimeStr);
+          if (dueMins === null) continue;
+
+          const key = `${todayStr}_${med.id}_${slot}`;
+          const existingLog = todayLogs.find((l) => l.medicineId === med.id && l.slot === slot);
+
+          if (existingLog && (existingLog.status === 'taken' || existingLog.status === 'missed')) {
+            continue;
+          }
+          if (existingLog && existingLog.status === 'snoozed') {
+            if (Date.now() - existingLog.localTimestamp < 10 * 60 * 1000) {
+              continue;
+            }
+          }
+
+          if (nowMins >= dueMins && nowMins <= dueMins + 120 && !triggeredTodayKeys.has(key)) {
+            triggeredTodayKeys.add(key);
+            this.startActiveAlarm(med, slot, onDue);
+            return;
+          }
+        }
+      }
+    },
+
+    startEngine(getStateFn, onDue) {
+      if (checkInterval) clearInterval(checkInterval);
+      const tick = async () => {
+        const { medicines, slotTimes, todayLogs } = await getStateFn();
+        await this.evaluateDueReminders(medicines, slotTimes, todayLogs, onDue);
+      };
+      tick();
+      checkInterval = setInterval(tick, 30000);
+    }
+  };
+
+  global.MedicareReminders = MedicareReminders;
+})(typeof window !== 'undefined' ? window : globalThis);
+  </script>
+
+  <script>
+(function (global) {
+  const REQUIRED_FIELDS = [
+    'medicine_name',
+    'generic_name',
+    'dosage_quantity',
+    'timing_slots',
+    'food_instruction',
+    'expiry_date',
+    'purpose_simple',
+    'key_warning',
+    'confidence_score',
+    'source_reference',
+    'requires_human_confirmation'
+  ];
+
+  async function compressImage(file, maxDim = 1280, quality = 0.78) {
+    return new Promise((resolve, reject) => {
+      if (!file || !file.type.startsWith('image/')) {
+        return reject(new Error('Please select a valid image file.'));
+      }
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error('Failed to read image file.'));
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onerror = () => reject(new Error('Invalid or corrupted image.'));
+        img.onload = () => {
+          let { width, height } = img;
+          if (width > maxDim || height > maxDim) {
+            const ratio = Math.min(maxDim / width, maxDim / height);
+            width = Math.round(width * ratio);
+            height = Math.round(height * ratio);
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+          const dataUrl = canvas.toDataURL('image/jpeg', quality);
+          const base64 = dataUrl.split(',')[1];
+          resolve({
+            base64,
+            previewUrl: dataUrl,
+            mimeType: 'image/jpeg',
+            width,
+            height,
+            approxKb: Math.round((base64.length * 3) / 4 / 1024)
+          });
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function validateAIResult(data) {
+    if (!data || typeof data !== 'object') {
+      return { valid: false, error: 'AI returned empty or non-object response.' };
+    }
+    const missing = REQUIRED_FIELDS.filter((f) => !(f in data));
+    if (missing.length > 0) {
+      return { valid: false, error: `Missing required fields: ${missing.join(', ')}` };
+    }
+    if (typeof data.confidence_score !== 'number' || data.confidence_score < 0 || data.confidence_score > 1) {
+      return { valid: false, error: 'Invalid confidence_score (must be 0..1).' };
+    }
+    if (!Array.isArray(data.timing_slots)) {
+      return { valid: false, error: 'timing_slots must be an array.' };
+    }
+    return { valid: true };
+  }
+
+  async function callGeminiDirect(base64Image, apiKey) {
+    const prompt = `Analyze this medicine strip, bottle, or doctor's prescription image.
+Extract the medicine details strictly as JSON ONLY (no markdown, no conversational text).
+Return a JSON object with a "medicines" array where each item has:
+- "medicine_name": string (exact brand name & strength visible)
+- "generic_name": string (salt/composition if visible, else "")
+- "dosage_quantity": string (e.g., "1 Tablet", "5 ml", "1 Capsule")
+- "timing_slots": array containing subset of ["morning", "afternoon", "night"] (default to ["morning"] if unclear)
+- "food_instruction": one of ["after_food", "before_food", "with_food", "anytime"]
+- "expiry_date": string (MM/YYYY or "Not visible")
+- "purpose_simple": string (1 short simple sentence in Hinglish/Hindi explaining what this medicine is for)
+- "key_warning": string (1 short safety warning in Hinglish/Hindi)
+- "confidence_score": number between 0 and 1
+- "source_reference": "camera_scan"
+- "requires_human_confirmation": boolean (true if confidence_score < 0.8)`;
+
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
+      body: JSON.stringify({
+        contents: [
+          {
+            parts: [
+              { text: prompt },
+              { inline_data: { mime_type: 'image/jpeg', data: base64Image } }
+            ]
+          }
+        ],
+        generationConfig: {
+          response_mime_type: 'application/json',
+          temperature: 0.1
+        }
+      })
+    });
+
+    const data = await res.json();
+    if (!res.ok) {
+      throw new Error(data.error?.message || 'Gemini API error. Check your API Key.');
+    }
+    const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
+    const parsed = JSON.parse(rawText);
+    return Array.isArray(parsed.medicines) ? parsed.medicines : [parsed];
+  }
+
+  const MedicareScanner = {
+    compressImage,
+    validateAIResult,
+
+    async analyzeImages({ prescriptionFile, medicineFile, idToken, geminiApiKey }) {
+      if (!prescriptionFile && !medicineFile) {
+        throw new Error('Please upload a doctor prescription or medicine strip photo.');
+      }
+
+      const targetFile = medicineFile || prescriptionFile;
+      const compressed = await compressImage(targetFile);
+
+      // 1. Live Gemini Vision AI (Test Mode via saved Gemini API key)
+      if (geminiApiKey && geminiApiKey.trim().length >= 20) {
+        const items = await callGeminiDirect(compressed.base64, geminiApiKey.trim());
+        return {
+          scanId: global.MedicareDB.generateId('scan'),
+          isLiveAI: true,
+          previewUrl: compressed.previewUrl,
+          hasConflict: false,
+          conflictNote: '',
+          medicines: items
+        };
+      }
+
+      // 2. Production Cloud Function Backend if configured
+      const baseUrl = global.MEDICARE_CONFIG?.functionsBaseUrl;
+      if (baseUrl) {
+        const payload = {
+          prescriptionImage: prescriptionFile ? await compressImage(prescriptionFile) : null,
+          medicineImage: medicineFile ? await compressImage(medicineFile) : null
+        };
+        const headers = { 'Content-Type': 'application/json' };
+        if (idToken) headers.Authorization = `Bearer ${idToken}`;
+
+        const res = await fetch(`${baseUrl.replace(/\/$/, '')}/analyzePrescription`, {
+          method: 'POST',
+          headers,
+          body: JSON.stringify(payload)
+        });
+
+        const json = await res.json();
+        if (!res.ok) {
+          throw new Error(json.error || `AI Scanner error (${res.status})`);
+        }
+
+        const items = Array.isArray(json.medicines) ? json.medicines : [json];
+        for (const item of items) {
+          const check = validateAIResult(item);
+          if (!check.valid) throw new Error(check.error);
+        }
+        return {
+          scanId: json.scanId || global.MedicareDB.generateId('scan'),
+          hasConflict: Boolean(json.hasConflict),
+          conflictNote: json.conflictNote || '',
+          medicines: items
+        };
+      }
+
+      // 3. Demo Preview Fallback when neither API key nor backend URL is set yet
+      await new Promise((r) => setTimeout(r, 900));
+      return {
+        scanId: global.MedicareDB.generateId('scan'),
+        isDemoPreview: true,
+        previewUrl: compressed.previewUrl,
+        hasConflict: false,
+        conflictNote: '',
+        medicines: [
+          {
+            medicine_name: 'Pan-D Capsule (Demo Preview)',
+            generic_name: 'Pantoprazole + Domperidone',
+            dosage_quantity: '1 Capsule',
+            timing_slots: ['morning'],
+            food_instruction: 'before_food',
+            expiry_date: '11/2027',
+            purpose_simple: 'Acidity aur gas se rahat ke liye (Asli scan ke liye Family & Plan tab mein Gemini API Key dalein)',
+            key_warning: 'Khali pet subah nashte se 30 min pehle lein.',
+            confidence_score: 0.92,
+            source_reference: 'camera_scan',
+            requires_human_confirmation: false
+          }
+        ]
+      };
+    }
+  };
+
+  global.MedicareScanner = MedicareScanner;
+})(typeof window !== 'undefined' ? window : globalThis);
+  </script>
+
+  <script>
+(function (global) {
+  const PLANS = {
+    monthly: { id: 'monthly', label: '₹99 / Month', amountPaise: 9900 },
+    yearly: { id: 'yearly', label: '₹799 / Year', amountPaise: 79900 }
+  };
+
+  const MedicarePayments = {
+    PLANS,
+
+    isPremiumActive(sub) {
+      if (!sub) return true;
+      if (sub.status === 'active') return true;
+      if (sub.status === 'trial' && typeof sub.daysRemaining === 'number') {
+        return sub.daysRemaining > 0;
+      }
+      return false;
+    },
+
+    async fetchSubscriptionStatus(idToken) {
+      const baseUrl = global.MEDICARE_CONFIG?.functionsBaseUrl;
+      if (!baseUrl || !idToken) return null;
+      const res = await fetch(`${baseUrl.replace(/\/$/, '')}/getSubscriptionStatus`, {
+        method: 'GET',
+        headers: { Authorization: `Bearer ${idToken}` }
+      });
+      if (!res.ok) throw new Error('Could not verify subscription status');
+      return res.json();
+    },
+
+    async startCheckout(planKey, { idToken, userPhone, userEmail, userName, onVerified, onError }) {
+      const plan = PLANS[planKey];
+      if (!plan) return onError && onError('Invalid subscription plan.');
+
+      const baseUrl = global.MEDICARE_CONFIG?.functionsBaseUrl;
+      if (!baseUrl || !idToken) {
+        return onError && onError('Please sign in with a configured Firebase backend to subscribe.');
+      }
+      if (typeof global.Razorpay === 'undefined') {
+        return onError && onError('Razorpay Checkout SDK failed to load. Check your internet connection.');
+      }
+
+      try {
+        const orderRes = await fetch(`${baseUrl.replace(/\/$/, '')}/createRazorpayOrder`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${idToken}`
+          },
+          body: JSON.stringify({ plan: plan.id })
+        });
+        const orderData = await orderRes.json();
+        if (!orderRes.ok) throw new Error(orderData.error || 'Failed to create payment order.');
+
+        const rzp = new global.Razorpay({
+          key: orderData.razorpayKeyId,
+          amount: orderData.amountPaise,
+          currency: 'INR',
+          name: 'Medicare 100×',
+          description: `Caregiver Plan (${plan.label})`,
+          order_id: orderData.orderId,
+          prefill: {
+            name: userName || '',
+            email: userEmail || '',
+            contact: userPhone || ''
+          },
+          theme: { color: '#0F4C81' },
+          handler: async function (response) {
+            try {
+              const verifyRes = await fetch(`${baseUrl.replace(/\/$/, '')}/verifyRazorpayPayment`, {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                  Authorization: `Bearer ${idToken}`
+                },
+                body: JSON.stringify({
+                  orderId: response.razorpay_order_id,
+                  paymentId: response.razorpay_payment_id,
+                  signature: response.razorpay_signature,
+                  plan: plan.id
+                })
+              });
+              const verifyData = await verifyRes.json();
+              if (!verifyRes.ok || !verifyData.verified) {
+                throw new Error(verifyData.error || 'Payment signature verification failed.');
+              }
+              if (onVerified) onVerified(verifyData.subscription);
+            } catch (err) {
+              if (onError) onError(err.message);
+            }
+          }
+        });
+        rzp.on('payment.failed', (resp) => {
+          if (onError) onError(resp.error?.description || 'Payment failed.');
+        });
+        rzp.open();
+      } catch (err) {
+        if (onError) onError(err.message);
+      }
+    }
+  };
+
+  global.MedicarePayments = MedicarePayments;
+})(typeof window !== 'undefined' ? window : globalThis);
+  </script>
+
+  <script>
+(function (global) {
+  const DEFAULT_SLOT_TIMES = { morning: '08:00', afternoon: '13:30', night: '20:30' };
+
+  const state = {
+    mode: 'senior',
+    tab: 'today',
+    lang: 'hi',
+    medicines: [],
+    todayLogs: [],
+    allLogs: [],
+    slotTimes: { ...DEFAULT_SLOT_TIMES },
+    familyContact: { name: '', phone: '' },
+    geminiApiKey: 'AQ.Ab8RN6JQoy-fPWNHxndEhmGw3TkyMRR5JWJ5g-bMMeEkGdUN7g',
+    syncStatus: { status: navigator.onLine ? 'synced' : 'offline', pendingCount: 0, failedCount: 0 },
+    user: null,
+    idToken: null,
+    activeSeniorUid: null,
+    subscription: null,
+    deferredInstallPrompt: null,
+    pendingScanDrafts: null,
+    editingMedId: null,
+    deleteTargetId: null,
+    firebaseAuth: null,
+    firebaseDb: null
+  };
+
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function showToast(msg, type = 'info') {
+    const el = document.getElementById('toast-banner');
+    if (!el) return;
+    el.className = `alert alert-${type}`;
+    el.textContent = msg;
+    el.classList.remove('hidden');
+    setTimeout(() => el.classList.add('hidden'), 5000);
+  }
+
+  function triggerDirectCamera() {
+    const camInput = document.getElementById('direct-camera-input');
+    if (camInput) {
+      camInput.value = '';
+      camInput.click();
+    }
+  }
+
+  function sendWhatsAppFamilyAlert(med, slot, statusLabel) {
+    const phone = (state.familyContact.phone || '').replace(/\D/g, '');
+    const familyName = state.familyContact.name || 'Beta/Beti';
+    const msg = `⚠️ *Medicare 100× Family Alert*
+Namaste ${familyName},
+Aaj ki dawai *${med.name}* (${med.dosageQuantity} - ${slot}) abhi tak *${statusLabel}* hai.
+Kripya ek baar call karke check kar lein.`;
+    const url = phone
+      ? `https://wa.me/${phone.length === 10 ? '91' + phone : phone}?text=${encodeURIComponent(msg)}`
+      : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+    window.open(url, '_blank');
+  }
+
+  async function loadLocalData() {
+    state.medicines = await global.MedicareDB.getAllMedicines();
+    state.todayLogs = await global.MedicareDB.getTodayDoseLogs();
+    state.allLogs = await global.MedicareDB.getDoseLogs(100);
+    const savedLang = await global.MedicareDB.getSetting('language', 'hi');
+    state.lang = global.MedicareI18n.setLang(savedLang);
+    const savedTimes = await global.MedicareDB.getSetting('slotTimes', DEFAULT_SLOT_TIMES);
+    state.slotTimes = { ...DEFAULT_SLOT_TIMES, ...savedTimes };
+    state.familyContact = await global.MedicareDB.getSetting('familyContact', { name: '', phone: '' });
+    state.geminiApiKey = await global.MedicareDB.getSetting('geminiApiKey', 'AQ.Ab8RN6JQoy-fPWNHxndEhmGw3TkyMRR5JWJ5g-bMMeEkGdUN7g');
+  }
+
+  async function seedInitialSampleIfEmpty() {
+    const existing = await global.MedicareDB.getAllMedicines();
+    if (existing.length > 0) return;
+    const seeded = await global.MedicareDB.getSetting('initialSeedDone', false);
+    if (seeded) return;
+
+    const samples = [
+      {
+        id: 'med_sample_metformin',
+        name: 'Metformin 500mg',
+        genericName: 'Metformin Hydrochloride',
+        dosageQuantity: '1 tablet',
+        timingSlots: ['morning', 'night'],
+        foodInstruction: 'after_food',
+        purposeSimple: state.lang === 'hi' ? 'शुगर कंट्रोल के लिए' : 'Helps control blood sugar',
+        keyWarning: 'Do not skip meals after taking this tablet.',
+        expiryDate: '2027-08',
+        stockRemaining: 14,
+        isEmergency: false,
+        status: 'active',
+        sourceType: 'manual',
+        humanConfirmed: true
+      },
+      {
+        id: 'med_sample_amlodipine',
+        name: 'Amlodipine 5mg',
+        genericName: 'Amlodipine Besylate',
+        dosageQuantity: '1 tablet',
+        timingSlots: ['morning'],
+        foodInstruction: 'after_food',
+        purposeSimple: state.lang === 'hi' ? 'ब्लड प्रेशर के लिए' : 'For blood pressure control',
+        keyWarning: 'Stand up slowly to avoid dizziness.',
+        expiryDate: '2027-05',
+        stockRemaining: 4,
+        isEmergency: false,
+        status: 'active',
+        sourceType: 'manual',
+        humanConfirmed: true
+      },
+      {
+        id: 'med_sample_sorbitrate',
+        name: 'Sorbitrate 5mg (Emergency)',
+        genericName: 'Isosorbide Dinitrate',
+        dosageQuantity: '1 tablet under tongue',
+        timingSlots: [],
+        foodInstruction: 'anytime',
+        purposeSimple: state.lang === 'hi' ? 'सीने में दर्द की इमरजेंसी में' : 'Emergency chest pain relief — keep handy',
+        keyWarning: 'Sit down before placing under tongue. Call doctor/108 immediately.',
+        expiryDate: '2027-11',
+        stockRemaining: 10,
+        isEmergency: true,
+        status: 'active',
+        sourceType: 'manual',
+        humanConfirmed: true
+      }
+    ];
+    for (const m of samples) {
+      await global.MedicareDB.saveMedicine(m);
+    }
+    await global.MedicareDB.setSetting('initialSeedDone', true);
+    state.medicines = await global.MedicareDB.getAllMedicines();
+  }
+
+  function getDoseStatusForToday(medId, slot) {
+    const logs = state.todayLogs.filter((l) => l.medicineId === medId && l.slot === slot);
+    if (logs.length === 0) return 'pending';
+    return logs.sort((a, b) => b.localTimestamp - a.localTimestamp)[0].status;
+  }
+
+  function getNextDueMedicine() {
+    const active = state.medicines.filter((m) => m.status === 'active' && m.humanConfirmed);
+    const slotOrder = ['morning', 'afternoon', 'night'];
+    for (const slot of slotOrder) {
+      for (const med of active) {
+        if ((med.timingSlots || []).includes(slot)) {
+          const st = getDoseStatusForToday(med.id, slot);
+          if (st === 'pending' || st === 'snoozed') {
+            return { med, slot, time: (med.customTimes && med.customTimes[slot]) || state.slotTimes[slot] };
+          }
+        }
+      }
+    }
+    return null;
+  }
+
+  async function handleDoseAction(medicineId, slot, status) {
+    try {
+      global.MedicareReminders.stopActiveAlarm();
+      const modal = document.getElementById('alarm-modal');
+      if (modal) modal.classList.add('hidden');
+
+      const result = await global.MedicareDB.recordDoseAction({
+        medicineId,
+        slot,
+        status,
+        recordedBy: state.user?.uid || 'local_senior'
+      });
+
+      if (result.duplicate) {
+        showToast('Dose already recorded for this slot.', 'warning');
+      } else {
+        await global.MedicareSync.queueOperation(
+          `history_logs/${result.log.id}`,
+          result.log,
+          result.log.operationId
+        );
+        if (status === 'taken') {
+          await global.MedicareSync.queueOperation(
+            `medicines/${result.medicine.id}`,
+            result.medicine
+          );
+          showToast(
+            state.lang === 'hi'
+              ? `✓ ${result.medicine.name} दर्ज की गई। बचा स्टॉक: ${result.medicine.stockRemaining}`
+              : `✓ Marked ${result.medicine.name} as Taken. Stock left: ${result.medicine.stockRemaining}`,
+            'success'
+          );
+        } else if (status === 'snoozed') {
+          showToast(state.lang === 'hi' ? '⏰ 10 मिनट के लिए टाला गया।' : '⏰ Snoozed for 10 minutes.', 'warning');
+        } else {
+          showToast(state.lang === 'hi' ? '✗ छूटी हुई दवा दर्ज की गई।' : '✗ Marked as Not Taken.', 'danger');
+        }
+      }
+
+      await loadLocalData();
+      render();
+    } catch (err) {
+      showToast(err.message, 'danger');
+    }
+  }
+
+  function renderHeaderAndNav() {
+    const t = (k, v) => global.MedicareI18n.t(k, v);
+    document.getElementById('app-title-text').textContent = t('appTitle');
+    const modeBtn = document.getElementById('btn-toggle-mode');
+    modeBtn.textContent = state.mode === 'senior' ? t('caregiverMode') : t('seniorMode');
+    modeBtn.setAttribute('aria-pressed', String(state.mode === 'caregiver'));
+
+    document.getElementById('btn-toggle-lang').textContent = t('langSwitch');
+
+    const syncEl = document.getElementById('sync-badge');
+    const s = state.syncStatus;
+    if (s.status === 'offline') {
+      syncEl.className = 'badge badge-offline';
+      syncEl.textContent = `📴 ${t('syncOffline')}`;
+    } else if (s.status === 'failed') {
+      syncEl.className = 'badge badge-failed';
+      syncEl.textContent = `⚠️ ${t('syncFailed')} (${s.failedCount})`;
+    } else if (s.status === 'pending') {
+      syncEl.className = 'badge badge-pending';
+      syncEl.textContent = `⏳ ${t('syncPending')} (${s.pendingCount})`;
+    } else {
+      syncEl.className = 'badge badge-synced';
+      syncEl.textContent = `✓ ${t('syncSynced')}`;
+    }
+
+    const aiBadge = document.getElementById('ai-mode-badge');
+    if (state.geminiApiKey && state.geminiApiKey.length >= 20) {
+      aiBadge.className = 'badge badge-synced';
+      aiBadge.textContent = '🤖 Live Gemini AI: ON';
+    } else {
+      aiBadge.className = 'badge badge-pending';
+      aiBadge.textContent = '🤖 AI: Demo Mode (Add Key)';
+    }
+
+    const famBadge = document.getElementById('family-status-badge');
+    if (state.familyContact.phone) {
+      famBadge.className = 'badge badge-synced';
+      famBadge.textContent = `👪 Family: ${state.familyContact.name || state.familyContact.phone}`;
+    } else {
+      famBadge.className = 'badge badge-offline';
+      famBadge.textContent = '👪 Family: Not Linked';
+    }
+
+    const navItems = [
+      { id: 'today', label: t('navToday'), icon: '💊', show: true },
+      { id: 'scan', label: t('navScan'), icon: '📷', show: true },
+      { id: 'emergency', label: t('navEmergency'), icon: '🚨', show: true },
+      { id: 'manage', label: t('navManage'), icon: '📝', show: state.mode === 'caregiver' },
+      { id: 'account', label: t('navAccount'), icon: '👪', show: true }
+    ];
+    const navEl = document.getElementById('bottom-nav');
+    navEl.innerHTML = navItems
+      .filter((n) => n.show)
+      .map(
+        (n) => `
+        <button class="nav-btn ${state.tab === n.id ? 'active' : ''}" data-tab="${n.id}" aria-label="${escapeHtml(n.label)}">
+          <span style="font-size:1.35rem" aria-hidden="true">${n.icon}</span>
+          <span>${escapeHtml(n.label)}</span>
+        </button>`
+      )
+      .join('');
+    navEl.querySelectorAll('.nav-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (btn.dataset.tab === 'scan' && !state.pendingScanDrafts) {
+          triggerDirectCamera();
+        }
+        state.tab = btn.dataset.tab;
+        render();
+      });
+    });
+  }
+
+  function renderMedicineCard(med, slot) {
+    const t = (k, v) => global.MedicareI18n.t(k, v);
+    const doseStatus = getDoseStatusForToday(med.id, slot);
+    const cardClass =
+      doseStatus === 'taken' ? 'med-taken' :
+      doseStatus === 'missed' ? 'med-missed' :
+      doseStatus === 'snoozed' ? 'med-snoozed' : '';
+    const lowStock = typeof med.stockRemaining === 'number' && med.stockRemaining < 5;
+    const foodText = t(med.foodInstruction || 'anytime');
+
+    return `
+      <article class="med-card ${cardClass}" aria-label="${escapeHtml(med.name)}">
+        <div class="med-top">
+          <div>
+            <div class="med-name">${escapeHtml(med.name)}</div>
+            <div class="med-dose">${escapeHtml(med.dosageQuantity)} • ${escapeHtml(foodText)}</div>
+          </div>
+          <span class="badge ${
+            doseStatus === 'taken' ? 'badge-synced' :
+            doseStatus === 'missed' ? 'badge-failed' : 'badge-pending'
+          }">${escapeHtml(t(`status_${doseStatus}`))}</span>
+        </div>
+
+        ${med.purposeSimple ? `<p><strong>ℹ️</strong> ${escapeHtml(med.purposeSimple)}</p>` : ''}
+        ${med.keyWarning ? `<p style="color:var(--warning);font-weight:700;">⚠️ ${escapeHtml(med.keyWarning)}</p>` : ''}
+        ${
+          lowStock
+            ? `<div class="alert alert-warning" style="margin:10px 0;">⚠️ ${escapeHtml(
+                t('lowStockWarning', { count: med.stockRemaining })
+              )}</div>`
+            : `<p style="color:var(--text-muted);font-size:0.9rem;">${escapeHtml(
+                t('stockRemaining', { count: med.stockRemaining ?? 0 })
+              )}</p>`
+        }
+
+        <div class="med-actions">
+          <button class="btn btn-success btn-dose-action" data-med="${escapeHtml(med.id)}" data-slot="${slot}" data-status="taken" ${
+            doseStatus === 'taken' ? 'disabled style="opacity:0.6"' : ''
+          }>${escapeHtml(t('taken'))}</button>
+          <button class="btn btn-outline btn-speak" data-med="${escapeHtml(med.id)}" data-slot="${slot}">${escapeHtml(
+            t('speak')
+          )}</button>
+          <button class="btn btn-warning btn-dose-action" data-med="${escapeHtml(med.id)}" data-slot="${slot}" data-status="snoozed">${escapeHtml(
+            t('snooze')
+          )}</button>
+          <button class="btn btn-danger btn-dose-action" data-med="${escapeHtml(med.id)}" data-slot="${slot}" data-status="missed" ${
+            doseStatus === 'missed' ? 'disabled style="opacity:0.6"' : ''
+          }>${escapeHtml(t('missed'))}</button>
+        </div>
+
+        ${
+          doseStatus === 'missed'
+            ? `<div style="margin-top:12px;">
+                 <button class="btn btn-whatsapp btn-block btn-family-alert" data-med="${escapeHtml(med.id)}" data-slot="${slot}">
+                   ${escapeHtml(t('alertFamilyBtn'))}
+                 </button>
+               </div>`
+            : ''
+        }
+      </article>
+    `;
+  }
+
+  function renderTodayTab() {
+    const t = (k, v) => global.MedicareI18n.t(k, v);
+    const next = getNextDueMedicine();
+    const activeMeds = state.medicines.filter((m) => m.status === 'active' && m.humanConfirmed);
+
+    let html = `
+      <section class="camera-hero-card">
+        <h2 style="color:#FFFFFF;margin-bottom:6px;">${escapeHtml(t('scanHeroTitle'))}</h2>
+        <p style="color:#E0F2FE;font-size:0.92rem;margin-bottom:16px;">${escapeHtml(t('scanHeroSub'))}</p>
+        <button id="btn-hero-camera" class="camera-hero-btn" type="button">
+          ${escapeHtml(t('scanHeroBtn'))}
+        </button>
+      </section>
+
+      <section class="next-dose-card" aria-label="${escapeHtml(t('nextMedicine'))}">
+        <h2>⏰ ${escapeHtml(t('nextMedicine'))}</h2>
+        ${
+          next
+            ? `<p style="font-size:1.25rem;font-weight:800;margin-bottom:6px;">${escapeHtml(next.med.name)} — ${escapeHtml(
+                next.med.dosageQuantity
+              )}</p>
+               <p style="margin-bottom:12px;">${escapeHtml(t(next.slot))} (${escapeHtml(next.time)}) • ${escapeHtml(
+                t(next.med.foodInstruction || 'anytime')
+              )}</p>
+               <div class="med-actions">
+                 <button class="btn btn-success btn-dose-action" data-med="${escapeHtml(next.med.id)}" data-slot="${
+                next.slot
+              }" data-status="taken">${escapeHtml(t('taken'))}</button>
+                 <button class="btn btn-outline btn-speak" data-med="${escapeHtml(next.med.id)}" data-slot="${
+                next.slot
+              }">${escapeHtml(t('speak'))}</button>
+               </div>`
+            : `<p>${escapeHtml(t('noNextMedicine'))}</p>`
+        }
+      </section>
+    `;
+
+    ['morning', 'afternoon', 'night'].forEach((slot) => {
+      const slotMeds = activeMeds.filter((m) => (m.timingSlots || []).includes(slot));
+      html += `
+        <div class="slot-header">
+          <h2 style="margin:0">${escapeHtml(t(slot))}</h2>
+          <span style="font-weight:700;">${escapeHtml(state.slotTimes[slot])}</span>
+        </div>
+      `;
+      if (slotMeds.length === 0) {
+        html += `<p style="color:var(--text-muted);padding-left:6px;">—</p>`;
+      } else {
+        html += slotMeds.map((m) => renderMedicineCard(m, slot)).join('');
+      }
+    });
+
+    return html;
+  }
+
+  function renderEmergencyTab() {
+    const t = (k, v) => global.MedicareI18n.t(k, v);
+    const emergencyMeds = state.medicines.filter((m) => m.isEmergency && m.status !== 'deleted');
+    return `
+      <section class="card">
+        <h2>${escapeHtml(t('emergencyTitle'))}</h2>
+        <p>${escapeHtml(t('emergencyDesc'))}</p>
+        <div class="alert alert-danger">
+          <strong>India Emergency Helplines:</strong> Ambulance <strong>108</strong> • National Emergency <strong>112</strong>
+        </div>
+        ${
+          emergencyMeds.length === 0
+            ? `<p>${escapeHtml(t('noEmergencyMeds'))}</p>`
+            : emergencyMeds
+                .map(
+                  (m) => `
+              <article class="med-card med-emergency">
+                <div class="med-name">${escapeHtml(m.name)}</div>
+                <p><strong>Dosage:</strong> ${escapeHtml(m.dosageQuantity)}</p>
+                <p><strong>Instructions:</strong> ${escapeHtml(m.purposeSimple || '')}</p>
+                ${m.keyWarning ? `<p style="color:var(--danger);font-weight:700;">⚠️ ${escapeHtml(m.keyWarning)}</p>` : ''}
+                <button class="btn btn-outline btn-speak" data-med="${escapeHtml(m.id)}" data-slot="morning">${escapeHtml(
+                    t('speak')
+                  )}</button>
+              </article>`
+                )
+                .join('')
+        }
+      </section>
+    `;
+  }
+
+  function renderManageTab() {
+    const t = (k, v) => global.MedicareI18n.t(k, v);
+    const editing = state.editingMedId
+      ? state.medicines.find((m) => m.id === state.editingMedId)
+      : null;
+
+    return `
+      <section class="card">
+        <h2>${editing ? escapeHtml(t('edit')) : escapeHtml(t('addMedTitle'))}</h2>
+        <form id="med-form">
+          <div class="form-group">
+            <label for="med-name">Medicine Name *</label>
+            <input type="text" id="med-name" required value="${escapeHtml(editing?.name || '')}" placeholder="e.g. Metformin 500mg" />
+          </div>
+          <div class="form-group">
+            <label for="med-generic">Generic Name</label>
+            <input type="text" id="med-generic" value="${escapeHtml(editing?.genericName || '')}" placeholder="e.g. Metformin Hydrochloride" />
+          </div>
+          <div class="form-group">
+            <label for="med-dosage">Dosage Quantity *</label>
+            <input type="text" id="med-dosage" required value="${escapeHtml(editing?.dosageQuantity || '1 tablet')}" />
+          </div>
+          <div class="form-group">
+            <label>Timing Slots</label>
+            <div class="checkbox-group">
+              ${['morning', 'afternoon', 'night']
+                .map((s) => {
+                  const checked = editing ? (editing.timingSlots || []).includes(s) : s === 'morning';
+                  return `<label class="checkbox-pill"><input type="checkbox" name="slots" value="${s}" ${
+                    checked ? 'checked' : ''
+                  } /> ${escapeHtml(t(s))}</label>`;
+                })
+                .join('')}
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="med-food">Food Instruction</label>
+            <select id="med-food">
+              ${['after_food', 'before_food', 'with_food', 'anytime']
+                .map(
+                  (f) => `<option value="${f}" ${editing?.foodInstruction === f ? 'selected' : ''}>${escapeHtml(t(f))}</option>`
+                )
+                .join('')}
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="med-stock">Stock Remaining (Doses)</label>
+            <input type="number" id="med-stock" min="0" value="${editing?.stockRemaining ?? 30}" />
+          </div>
+          <div class="form-group">
+            <label for="med-purpose">Simple Purpose</label>
+            <input type="text" id="med-purpose" value="${escapeHtml(editing?.purposeSimple || '')}" placeholder="e.g. For blood pressure" />
+          </div>
+          <div class="form-group">
+            <label for="med-warning">Key Warning</label>
+            <input type="text" id="med-warning" value="${escapeHtml(editing?.keyWarning || '')}" placeholder="e.g. Do not skip meals" />
+          </div>
+          <div class="form-group">
+            <label class="checkbox-pill">
+              <input type="checkbox" id="med-emergency" ${editing?.isEmergency ? 'checked' : ''} />
+              🚨 Mark as Emergency Medicine
+            </label>
+          </div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <button type="submit" class="btn btn-primary">${escapeHtml(t('save'))}</button>
+            ${editing ? `<button type="button" id="btn-cancel-edit" class="btn btn-outline">${escapeHtml(t('cancel'))}</button>` : ''}
+          </div>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>All Medicines (${state.medicines.length})</h2>
+        ${state.medicines
+          .map(
+            (m) => `
+          <div class="med-card">
+            <div class="med-top">
+              <div>
+                <div class="med-name">${escapeHtml(m.name)}</div>
+                <div>${escapeHtml(m.dosageQuantity)} • Status: <strong>${escapeHtml(m.status)}</strong> • Stock: <strong>${
+              m.stockRemaining ?? 0
+            }</strong></div>
+              </div>
+              <span class="badge badge-offline">${escapeHtml(m.sourceType || 'manual')}</span>
+            </div>
+            <div class="med-actions">
+              <button class="btn btn-outline btn-edit-med" data-id="${escapeHtml(m.id)}">${escapeHtml(t('edit'))}</button>
+              ${
+                m.status === 'active'
+                  ? `<button class="btn btn-warning btn-status-med" data-id="${escapeHtml(m.id)}" data-status="paused">${escapeHtml(
+                      t('pause')
+                    )}</button>`
+                  : `<button class="btn btn-success btn-status-med" data-id="${escapeHtml(m.id)}" data-status="active">${escapeHtml(
+                      t('resume')
+                    )}</button>`
+              }
+              <button class="btn btn-outline btn-status-med" data-id="${escapeHtml(m.id)}" data-status="completed">${escapeHtml(
+              t('complete')
+            )}</button>
+              <button class="btn btn-danger btn-delete-med" data-id="${escapeHtml(m.id)}">${escapeHtml(t('delete'))}</button>
+            </div>
+          </div>`
+          )
+          .join('')}
+      </section>
+
+      <section class="card">
+        <h2>Recent Adherence History (Last 20)</h2>
+        ${
+          state.allLogs.length === 0
+            ? '<p>No dose logs recorded yet.</p>'
+            : state.allLogs
+                .slice(0, 20)
+                .map(
+                  (l) =>
+                    `<div style="padding:10px 0;border-bottom:1px solid var(--border);">
+                      <strong>${escapeHtml(l.medicineName)}</strong> (${escapeHtml(l.slot)}) —
+                      <strong>${escapeHtml(l.status.toUpperCase())}</strong> • ${new Date(l.localTimestamp).toLocaleString()}
+                    </div>`
+                )
+                .join('')
+        }
+      </section>
+    `;
+  }
+
+  function renderScanTab() {
+    const t = (k, v) => global.MedicareI18n.t(k, v);
+    const subActive = global.MedicarePayments.isPremiumActive(state.subscription);
+
+    let draftHtml = '';
+    if (state.pendingScanDrafts) {
+      const { medicines, hasConflict, conflictNote, isLiveAI, isDemoPreview, previewUrl } = state.pendingScanDrafts;
+      draftHtml = `
+        <div class="card" style="border-color:var(--warning);border-width:3px;">
+          <h3>${isLiveAI ? '✅ Live Gemini AI Ne Dawai Padh Li Hai' : 'Review Extracted Medicines (Human Confirmation Required)'}</h3>
+          ${isDemoPreview ? `<div class="alert alert-warning">⚠️ Abhi aapne Gemini API Key nahi dali hai isliye ye sample result dikh raha hai. Asli scan ke liye <strong>Family & Plan</strong> tab mein apni Gemini Key dalein.</div>` : ''}
+          ${hasConflict ? `<div class="alert alert-danger">⚠️ Conflict Detected: ${escapeHtml(conflictNote)}</div>` : ''}
+          ${previewUrl ? `<img src="${previewUrl}" alt="Scanned preview" style="width:100%;max-height:180px;object-fit:cover;border-radius:12px;margin-bottom:12px;" />` : ''}
+          ${medicines
+            .map((m, idx) => {
+              const lowConf = m.confidence_score < 0.8 || m.requires_human_confirmation;
+              return `
+                <div class="med-card ${lowConf ? 'uncertain-field' : ''}">
+                  <p><strong>Source:</strong> ${escapeHtml(m.source_reference || 'camera_scan')} | <strong>Confidence:</strong> ${Math.round(
+                (m.confidence_score || 0.9) * 100
+              )}%</p>
+                  ${
+                    lowConf
+                      ? `<div class="alert alert-warning">⚠️ Low confidence or unclear entry — verify carefully before saving!</div>`
+                      : ''
+                  }
+                  <div class="form-group">
+                    <label>Medicine Name</label>
+                    <input type="text" class="scan-name" data-idx="${idx}" value="${escapeHtml(m.medicine_name)}" />
+                  </div>
+                  <div class="form-group">
+                    <label>Dosage Quantity</label>
+                    <input type="text" class="scan-dosage" data-idx="${idx}" value="${escapeHtml(m.dosage_quantity)}" />
+                  </div>
+                  <div class="form-group">
+                    <label>Timing Slots</label>
+                    <div class="checkbox-group">
+                      ${['morning', 'afternoon', 'night']
+                        .map((s) => `<label class="checkbox-pill"><input type="checkbox" class="scan-slot-${idx}" value="${s}" ${(m.timing_slots || []).includes(s) ? 'checked' : ''} /> ${escapeHtml(t(s))}</label>`)
+                        .join('')}
+                    </div>
+                  </div>
+                  <p><strong>Food:</strong> ${escapeHtml(m.food_instruction || 'anytime')} | <strong>Expiry:</strong> ${escapeHtml(m.expiry_date || 'Not visible')}</p>
+                  <p><strong>Purpose:</strong> ${escapeHtml(m.purpose_simple || '')}</p>
+                  ${m.key_warning ? `<p style="color:var(--warning);font-weight:700;">⚠️ ${escapeHtml(m.key_warning)}</p>` : ''}
+                </div>`;
+            })
+            .join('')}
+          <label class="checkbox-pill" style="margin-bottom:16px;">
+            <input type="checkbox" id="scan-human-confirm" checked />
+            ${escapeHtml(t('confirmHumanLabel'))}
+          </label>
+          <button id="btn-save-scanned" class="btn btn-success btn-block">✓ Confirm & Activate Medicines</button>
+        </div>
+      `;
+    }
+
+    return `
+      <section class="card">
+        <h2>📷 ${escapeHtml(t('scanTitle'))}</h2>
+        <div class="alert alert-warning">${escapeHtml(t('scanDisclaimer'))}</div>
+        ${
+          !subActive
+            ? `<div class="alert alert-danger">${escapeHtml(t('trialExpiredBanner'))}</div>`
+            : `
+          <button id="btn-trigger-cam-inside" class="btn btn-primary btn-block" style="margin-bottom:16px;" type="button">
+            ${escapeHtml(t('scanHeroBtn'))}
+          </button>
+          <form id="scan-form">
+            <div class="form-group">
+              <label for="input-prescription">Doctor's Prescription Photo (Camera or Gallery)</label>
+              <input type="file" id="input-prescription" accept="image/*" capture="environment" />
+            </div>
+            <div class="form-group">
+              <label for="input-medicine-pkg">Medicine Strip / Bottle Photo (Optional)</label>
+              <input type="file" id="input-medicine-pkg" accept="image/*" capture="environment" />
+            </div>
+            <button type="submit" id="btn-run-scan" class="btn btn-outline btn-block">🔍 Analyze Uploaded File(s)</button>
+          </form>`
+        }
+      </section>
+      ${draftHtml}
+    `;
+  }
+
+  function renderAccountTab() {
+    const t = (k, v) => global.MedicareI18n.t(k, v);
+    const perm = global.MedicareReminders.getNotificationPermission();
+    const sub = state.subscription;
+    const isExpired = sub && !global.MedicarePayments.isPremiumActive(sub);
+
+    return `
+      <!-- LIVE GEMINI API KEY SETUP FOR TESTING -->
+      <section class="card" style="border-color:#0F4C81;border-width:3px;">
+        <h2>🔑 Live Gemini AI Key (Asli Photo Scan Ke Liye)</h2>
+        <p style="font-size:0.92rem;"><strong>aistudio.google.com</strong> se apni Free Gemini API Key (<code>AIzaSy...</code>) copy karke yahan paste karein:</p>
+        <form id="gemini-key-form">
+          <div class="form-group">
+            <label>Gemini API Key</label>
+            <input type="password" id="gemini-api-key-input" value="${escapeHtml(state.geminiApiKey)}" placeholder="AIzaSy..." />
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">✓ Save & Activate Live AI Scan</button>
+        </form>
+      </section>
+
+      <!-- FAMILY MEMBER LINK CARD -->
+      <section class="card" style="border-color:#15803D;border-width:3px;">
+        <h2>👪 Family Member Alert (Beta / Beti)</h2>
+        <p>Agar Dadaji/Nani dawai miss karte hain ya alarm band nahi karte, toh inhe WhatsApp par alert bheja jayega:</p>
+        <form id="family-form">
+          <div class="form-group">
+            <label>Family Member Name (e.g. Aryan / Beta)</label>
+            <input type="text" id="family-name" value="${escapeHtml(state.familyContact.name)}" placeholder="Naam likhein" />
+          </div>
+          <div class="form-group">
+            <label>WhatsApp Mobile Number (10 Digits)</label>
+            <input type="tel" id="family-phone" value="${escapeHtml(state.familyContact.phone)}" placeholder="98XXXXXXXX" />
+          </div>
+          <button type="submit" class="btn btn-whatsapp btn-block">✓ Save Family Member</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>🔔 ${escapeHtml(t('pwaLimitationsTitle'))}</h2>
+        <p>${escapeHtml(t('pwaLimitationsBody'))}</p>
+        <p><strong>Notification Permission:</strong> ${escapeHtml(perm)}</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <button id="btn-enable-notif" class="btn btn-primary">${escapeHtml(t('enableNotifications'))}</button>
+          ${
+            state.deferredInstallPrompt
+              ? `<button id="btn-install-pwa" class="btn btn-success">${escapeHtml(t('installApp'))}</button>`
+              : ''
+          }
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>⏰ Custom Reminder Times</h2>
+        <form id="times-form">
+          <div class="form-group"><label>Morning</label><input type="time" id="time-morning" value="${escapeHtml(
+            state.slotTimes.morning
+          )}" /></div>
+          <div class="form-group"><label>Afternoon</label><input type="time" id="time-afternoon" value="${escapeHtml(
+            state.slotTimes.afternoon
+          )}" /></div>
+          <div class="form-group"><label>Night</label><input type="time" id="time-night" value="${escapeHtml(
+            state.slotTimes.night
+          )}" /></div>
+          <button type="submit" class="btn btn-primary">Save Reminder Times</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>💳 Subscription & 7-Day Free Trial</h2>
+        <div class="alert ${isExpired ? 'alert-warning' : 'alert-info'}">
+          ${
+            isExpired
+              ? escapeHtml(t('trialExpiredBanner'))
+              : escapeHtml(t('trialBanner', { days: sub?.daysRemaining ?? 7 }))
+          }
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <button class="btn btn-primary btn-subscribe" data-plan="monthly">${escapeHtml(t('upgradeMonthly'))}</button>
+          <button class="btn btn-success btn-subscribe" data-plan="yearly">${escapeHtml(t('upgradeYearly'))}</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>🔐 Account & Family Caregiver Access</h2>
+        ${
+          state.user
+            ? `<p>Signed in as: <strong>${escapeHtml(state.user.phoneNumber || state.user.email || state.user.uid)}</strong></p>
+               <button id="btn-logout" class="btn btn-outline">Sign Out</button>`
+            : `<p>Running in <strong>Offline-First Local Mode</strong>. Configure Firebase in <code>MEDICARE_CONFIG</code> to enable Phone OTP & Google Sign-In cloud sync.</p>`
+        }
+      </section>
+    `;
+  }
+
+  function bindMainEvents() {
+    const main = document.getElementById('main-content');
+
+    const heroCamBtn = document.getElementById('btn-hero-camera');
+    if (heroCamBtn) heroCamBtn.addEventListener('click', triggerDirectCamera);
+
+    const insideCamBtn = document.getElementById('btn-trigger-cam-inside');
+    if (insideCamBtn) insideCamBtn.addEventListener('click', triggerDirectCamera);
+
+    main.querySelectorAll('.btn-dose-action').forEach((btn) => {
+      btn.addEventListener('click', () => handleDoseAction(btn.dataset.med, btn.dataset.slot, btn.dataset.status));
+    });
+
+    main.querySelectorAll('.btn-family-alert').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const med = state.medicines.find((m) => m.id === btn.dataset.med);
+        if (med) sendWhatsAppFamilyAlert(med, btn.dataset.slot, 'MISSED (नहीं ली)');
+      });
+    });
+
+    main.querySelectorAll('.btn-speak').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const med = state.medicines.find((m) => m.id === btn.dataset.med);
+        if (!med) return;
+        const text = global.MedicareI18n.buildVoiceInstruction(med, btn.dataset.slot);
+        const ok = global.MedicareSpeech.speak(text, state.lang, null, (err) => showToast(err, 'warning'));
+        if (!ok) showToast(global.MedicareI18n.t('speechUnavailable'), 'warning');
+      });
+    });
+
+    const geminiForm = document.getElementById('gemini-key-form');
+    if (geminiForm) {
+      geminiForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        state.geminiApiKey = document.getElementById('gemini-api-key-input').value.trim();
+        await global.MedicareDB.setSetting('geminiApiKey', state.geminiApiKey);
+        showToast('✓ Gemini API Key save ho gayi! Ab camera se asli scan hoga.', 'success');
+        render();
+      });
+    }
+
+    const familyForm = document.getElementById('family-form');
+    if (familyForm) {
+      familyForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        state.familyContact = {
+          name: document.getElementById('family-name').value.trim(),
+          phone: document.getElementById('family-phone').value.trim()
+        };
+        await global.MedicareDB.setSetting('familyContact', state.familyContact);
+        showToast('✓ Family Member details save ho gayi!', 'success');
+        render();
+      });
+    }
+
+    const medForm = document.getElementById('med-form');
+    if (medForm) {
+      medForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const slots = Array.from(medForm.querySelectorAll('input[name="slots"]:checked')).map((i) => i.value);
+        const med = {
+          id: state.editingMedId || undefined,
+          name: document.getElementById('med-name').value.trim(),
+          genericName: document.getElementById('med-generic').value.trim(),
+          dosageQuantity: document.getElementById('med-dosage').value.trim(),
+          timingSlots: slots,
+          foodInstruction: document.getElementById('med-food').value,
+          stockRemaining: Number(document.getElementById('med-stock').value) || 0,
+          purposeSimple: document.getElementById('med-purpose').value.trim(),
+          keyWarning: document.getElementById('med-warning').value.trim(),
+          isEmergency: document.getElementById('med-emergency').checked,
+          status: 'active',
+          sourceType: 'manual',
+          humanConfirmed: true
+        };
+        const saved = await global.MedicareDB.saveMedicine(med);
+        await global.MedicareSync.queueOperation(`medicines/${saved.id}`, saved);
+        state.editingMedId = null;
+        await loadLocalData();
+        showToast(`Saved ${saved.name}`, 'success');
+        render();
+      });
+    }
+
+    const cancelEdit = document.getElementById('btn-cancel-edit');
+    if (cancelEdit) {
+      cancelEdit.addEventListener('click', () => {
+        state.editingMedId = null;
+        render();
+      });
+    }
+
+    main.querySelectorAll('.btn-edit-med').forEach((b) =>
+      b.addEventListener('click', () => {
+        state.editingMedId = b.dataset.id;
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      })
+    );
+
+    main.querySelectorAll('.btn-status-med').forEach((b) =>
+      b.addEventListener('click', async () => {
+        const med = await global.MedicareDB.getMedicine(b.dataset.id);
+        if (!med) return;
+        med.status = b.dataset.status;
+        const saved = await global.MedicareDB.saveMedicine(med);
+        await global.MedicareSync.queueOperation(`medicines/${saved.id}`, saved);
+        await loadLocalData();
+        render();
+      })
+    );
+
+    main.querySelectorAll('.btn-delete-med').forEach((b) =>
+      b.addEventListener('click', () => {
+        state.deleteTargetId = b.dataset.id;
+        document.getElementById('delete-modal').classList.remove('hidden');
+      })
+    );
+
+    const scanForm = document.getElementById('scan-form');
+    if (scanForm) {
+      scanForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const rxFile = document.getElementById('input-prescription').files[0];
+        const pkgFile = document.getElementById('input-medicine-pkg').files[0];
+        const btn = document.getElementById('btn-run-scan');
+        btn.disabled = true;
+        btn.textContent = 'Analyzing...';
+        try {
+          const result = await global.MedicareScanner.analyzeImages({
+            prescriptionFile: rxFile,
+            medicineFile: pkgFile,
+            idToken: state.idToken,
+            geminiApiKey: state.geminiApiKey
+          });
+          state.pendingScanDrafts = result;
+          render();
+        } catch (err) {
+          showToast(err.message, 'danger');
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    }
+
+    const saveScanned = document.getElementById('btn-save-scanned');
+    if (saveScanned) {
+      saveScanned.addEventListener('click', async () => {
+        const confirmed = document.getElementById('scan-human-confirm')?.checked;
+        if (!confirmed) {
+          return showToast('Please check the human confirmation box first.', 'warning');
+        }
+        const drafts = state.pendingScanDrafts.medicines;
+        for (let i = 0; i < drafts.length; i++) {
+          const d = drafts[i];
+          const nameInput = main.querySelector(`.scan-name[data-idx="${i}"]`)?.value.trim();
+          const doseInput = main.querySelector(`.scan-dosage[data-idx="${i}"]`)?.value.trim();
+          const selectedSlots = Array.from(main.querySelectorAll(`.scan-slot-${i}:checked`)).map((el) => el.value);
+          const saved = await global.MedicareDB.saveMedicine({
+            name: nameInput || d.medicine_name,
+            genericName: d.generic_name,
+            dosageQuantity: doseInput || d.dosage_quantity,
+            timingSlots: selectedSlots.length > 0 ? selectedSlots : d.timing_slots,
+            foodInstruction: d.food_instruction,
+            expiryDate: d.expiry_date,
+            purposeSimple: d.purpose_simple,
+            keyWarning: d.key_warning,
+            stockRemaining: 10,
+            status: 'active',
+            sourceType: d.source_reference || 'prescription_ai',
+            humanConfirmed: true
+          });
+          await global.MedicareSync.queueOperation(`medicines/${saved.id}`, saved);
+        }
+        state.pendingScanDrafts = null;
+        state.tab = 'today';
+        await loadLocalData();
+        showToast('Confirmed medicines saved to schedule.', 'success');
+        render();
+      });
+    }
+
+    const timesForm = document.getElementById('times-form');
+    if (timesForm) {
+      timesForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        state.slotTimes = {
+          morning: document.getElementById('time-morning').value || '08:00',
+          afternoon: document.getElementById('time-afternoon').value || '13:30',
+          night: document.getElementById('time-night').value || '20:30'
+        };
+        await global.MedicareDB.setSetting('slotTimes', state.slotTimes);
+        await global.MedicareSync.queueOperation('settings/slotTimes', state.slotTimes);
+        showToast('Reminder times updated.', 'success');
+      });
+    }
+
+    const notifBtn = document.getElementById('btn-enable-notif');
+    if (notifBtn) {
+      notifBtn.addEventListener('click', async () => {
+        const perm = await global.MedicareReminders.requestPermission();
+        showToast(`Notification permission: ${perm}`, perm === 'granted' ? 'success' : 'warning');
+        render();
+      });
+    }
+
+    const installBtn = document.getElementById('btn-install-pwa');
+    if (installBtn && state.deferredInstallPrompt) {
+      installBtn.addEventListener('click', async () => {
+        state.deferredInstallPrompt.prompt();
+        await state.deferredInstallPrompt.userChoice;
+        state.deferredInstallPrompt = null;
+        render();
+      });
+    }
+
+    main.querySelectorAll('.btn-subscribe').forEach((b) =>
+      b.addEventListener('click', () => {
+        global.MedicarePayments.startCheckout(b.dataset.plan, {
+          idToken: state.idToken,
+          userPhone: state.user?.phoneNumber,
+          userEmail: state.user?.email,
+          userName: state.user?.displayName,
+          onVerified: (sub) => {
+            state.subscription = sub;
+            showToast('Subscription activated!', 'success');
+            render();
+          },
+          onError: (err) => showToast(err, 'danger')
+        });
+      })
+    );
+  }
+
+  function render() {
+    renderHeaderAndNav();
+    const main = document.getElementById('main-content');
+    if (state.tab === 'today') main.innerHTML = renderTodayTab();
+    else if (state.tab === 'emergency') main.innerHTML = renderEmergencyTab();
+    else if (state.tab === 'manage') main.innerHTML = renderManageTab();
+    else if (state.tab === 'scan') main.innerHTML = renderScanTab();
+    else main.innerHTML = renderAccountTab();
+    bindMainEvents();
+  }
+
+  function showAlarmModal(med, slot) {
+    const modal = document.getElementById('alarm-modal');
+    const body = document.getElementById('alarm-modal-body');
+    const t = (k, v) => global.MedicareI18n.t(k, v);
+    body.innerHTML = `
+      <h2>${escapeHtml(t('alarmTitle'))}</h2>
+      <p style="font-size:1.35rem;font-weight:800;">${escapeHtml(med.name)} — ${escapeHtml(med.dosageQuantity)}</p>
+      <p>${escapeHtml(t(slot))} • ${escapeHtml(t(med.foodInstruction || 'anytime'))}</p>
+      <div class="med-actions">
+        <button id="alarm-taken" class="btn btn-success">${escapeHtml(t('taken'))}</button>
+        <button id="alarm-snooze" class="btn btn-warning">${escapeHtml(t('snooze'))}</button>
+        <button id="alarm-family" class="btn btn-whatsapp">${escapeHtml(t('alertFamilyBtn'))}</button>
+        <button id="alarm-dismiss" class="btn btn-outline">${escapeHtml(t('dismiss'))}</button>
+      </div>
+    `;
+    modal.classList.remove('hidden');
+    document.getElementById('alarm-taken').onclick = () => handleDoseAction(med.id, slot, 'taken');
+    document.getElementById('alarm-snooze').onclick = () => handleDoseAction(med.id, slot, 'snoozed');
+    document.getElementById('alarm-family').onclick = () => sendWhatsAppFamilyAlert(med, slot, 'LATE / NOT TAKEN');
+    document.getElementById('alarm-dismiss').onclick = () => {
+      global.MedicareReminders.stopActiveAlarm();
+      modal.classList.add('hidden');
+    };
+  }
+
+  async function init() {
+    await global.MedicareDB.openDB();
+    await loadLocalData();
+    await seedInitialSampleIfEmpty();
+
+    const camInput = document.getElementById('direct-camera-input');
+    if (camInput) {
+      camInput.addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        showToast('🔍 Gemini AI photo padh raha hai...', 'info');
+        try {
+          const result = await global.MedicareScanner.analyzeImages({
+            medicineFile: file,
+            idToken: state.idToken,
+            geminiApiKey: state.geminiApiKey
+          });
+          state.pendingScanDrafts = result;
+          state.tab = 'scan';
+          render();
+        } catch (err) {
+          showToast(err.message, 'danger');
+        }
+      });
+    }
+
+    global.MedicareSync.onStatusChange((statusObj) => {
+      state.syncStatus = statusObj;
+      renderHeaderAndNav();
+    });
+
+    document.getElementById('btn-toggle-mode').addEventListener('click', () => {
+      state.mode = state.mode === 'senior' ? 'caregiver' : 'senior';
+      if (state.mode === 'senior' && state.tab === 'manage') {
+        state.tab = 'today';
+      }
+      render();
+    });
+
+    document.getElementById('btn-toggle-lang').addEventListener('click', async () => {
+      const next = state.lang === 'en' ? 'hi' : 'en';
+      state.lang = global.MedicareI18n.setLang(next);
+      await global.MedicareDB.setSetting('language', state.lang);
+      render();
+    });
+
+    document.getElementById('btn-confirm-delete').addEventListener('click', async () => {
+      if (state.deleteTargetId) {
+        const med = await global.MedicareDB.getMedicine(state.deleteTargetId);
+        if (med) {
+          med.status = 'deleted';
+          await global.MedicareDB.saveMedicine(med);
+          await global.MedicareSync.queueOperation(`medicines/${med.id}`, med);
+        }
+        state.deleteTargetId = null;
+        document.getElementById('delete-modal').classList.add('hidden');
+        await loadLocalData();
+        render();
+      }
+    });
+
+    document.getElementById('btn-cancel-delete').addEventListener('click', () => {
+      state.deleteTargetId = null;
+      document.getElementById('delete-modal').classList.add('hidden');
+    });
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      state.deferredInstallPrompt = e;
+      renderHeaderAndNav();
+    });
+
+    global.MedicareReminders.startEngine(
+      async () => ({
+        medicines: state.medicines,
+        slotTimes: state.slotTimes,
+        todayLogs: state.todayLogs
+      }),
+      showAlarmModal
+    );
+
+    render();
+  }
+
+  if (typeof document !== 'undefined') {
+    document.addEventListener('DOMContentLoaded', init);
+  }
+
+  global.MedicareApp = { state, handleDoseAction, getNextDueMedicine };
+})(typeof window !== 'undefined' ? window : globalThis);
+  </script>
+</body>
+</html>
