@@ -2,7 +2,7 @@
   "name": "Medicare 100× — Dawai Saathi",
   "short_name": "Dawai Saathi",
   "description": "Smart Family & Elderly Medication Companion with Voice Reminders & AI Scanner",
-  "start_url": "./index.html",
+  "start_url": "./app.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
