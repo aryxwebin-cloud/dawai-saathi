@@ -1,0 +1,19 @@
+{
+  "name": "Medicare 100× — Dawai Saathi",
+  "short_name": "Dawai Saathi",
+  "description": "Smart Family &amp; Elderly Medication Companion with Voice Reminders &amp; AI Scanner",
+  "start_url": "./app.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#0B3B63",
+  "background_color": "#F2F6FA",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
