@@ -1,15 +1,13 @@
 {
   "name": "Medicare 100× — Dawai Saathi",
   "short_name": "Dawai Saathi",
-  "description": "Offline-first elderly medication manager with Hindi and English voice reminders, AI medicine scanning, and family WhatsApp alerts.",
+  "description": "Smart Family & Elderly Medication Companion with Voice Reminders & AI Scanner",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
   "theme_color": "#0B3B63",
-  "background_color": "#F4F7FA",
-  "lang": "hi-IN",
-  "categories": ["health", "medical", "utilities"],
+  "background_color": "#F2F6FA",
   "icons": [
     {
       "src": "./icons/icon.svg",
