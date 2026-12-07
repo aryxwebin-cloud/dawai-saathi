@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'dawai-saathi-v9';
+const CACHE_VERSION = 'dawai-saathi-v10';
 const APP_SHELL = ['./', './index.html', './app.html', './manifest.webmanifest', './icons/icon.svg'];
 
 self.addEventListener('install', e => {
@@ -20,7 +20,7 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
-  if (url.hostname.includes('firebase') || url.hostname.includes('googleapis.com') || url.hostname.includes('emailjs.com')) return;
+  if (url.hostname.includes('firebase') || url.hostname.includes('googleapis.com') || url.hostname.includes('emailjs.com') || url.hostname.includes('streamelements.com') || url.hostname.includes('razorpay.com')) return;
 
   e.respondWith(
     fetch(e.request).then(res => {
